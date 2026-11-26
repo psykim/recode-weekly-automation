@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RECODE WEEKLY - 2026.11.26</title>
+    <style>
+        body {
+            font-family: -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+            line-height: 1.8;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            min-height: 220px;
+        }
+        .logo-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 650px;
+            height: 240px;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 3.5em;
+            font-weight: 900;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-family: 'Arial Black', sans-serif;
+        }
+        .header .subtitle {
+            font-size: 1.2em;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .stat {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .stat:hover {
+            transform: translateY(-5px);
+        }
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2a5298;
+        }
+        .section {
+            margin: 40px 0;
+        }
+        .section-title {
+            font-size: 1.8em;
+            color: #1e3c72;
+            border-bottom: 3px solid #2a5298;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .paper {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .paper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        .paper-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin: 0 0 10px 0;
+        }
+        .korean-title {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        .badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .if-badge {
+            background: #f0f8ff;
+            color: #2a5298;
+        }
+        .journal-badge {
+            background: #fff0f5;
+            color: #d1208a;
+        }
+        .meta-info {
+            font-size: 0.9em;
+            color: #666;
+            margin: 10px 0;
+        }
+        .korean-abstract {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .korean-abstract h4 {
+            margin: 0 0 10px 0;
+            color: #2a5298;
+        }
+        .high-if {
+            border-left: 4px solid #ff6b6b;
+        }
+        .mid-if {
+            border-left: 4px solid #4ecdc4;
+        }
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+        .footer a {
+            color: #2a5298;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <svg class="logo-bg" viewBox="0 0 800 240" xmlns="http://www.w3.org/2000/svg">
+            <!-- RECODE 로고 SVG -->
+            <g transform="translate(0, -30)">
+                <circle cx="80" cy="120" r="45" fill="white" opacity="0.3"/>
+                <rect x="45" y="90" width="70" height="60" rx="10" fill="white" opacity="0.3"/>
+                <circle cx="80" cy="100" r="15" fill="white" opacity="0.5"/>
+                <circle cx="65" cy="125" r="8" fill="white" opacity="0.5"/>
+                <circle cx="95" cy="125" r="8" fill="white" opacity="0.5"/>
+                <path d="M60 140 Q80 150 100 140" stroke="white" stroke-width="3" fill="none" opacity="0.5"/>
+            </g>
+            
+            <text x="400" y="170" font-family="Arial Black, sans-serif" font-size="85" font-weight="900" text-anchor="middle" fill="white" letter-spacing="-2">
+                <tspan opacity="0.35">RE</tspan><tspan opacity="1">CO</tspan><tspan opacity="0.35">DE</tspan>
+            </text>
+            
+            <g transform="translate(700, -30)">
+                <rect x="0" y="85" width="50" height="70" rx="8" fill="white" opacity="0.3"/>
+                <circle cx="25" cy="95" r="4" fill="white" opacity="0.5"/>
+                <rect x="10" y="105" width="30" height="3" rx="1.5" fill="white" opacity="0.5"/>
+                <rect x="10" y="115" width="30" height="3" rx="1.5" fill="white" opacity="0.5"/>
+                <rect x="10" y="125" width="20" height="3" rx="1.5" fill="white" opacity="0.5"/>
+                <rect x="10" y="135" width="25" height="3" rx="1.5" fill="white" opacity="0.5"/>
+                <rect x="10" y="145" width="15" height="3" rx="1.5" fill="white" opacity="0.5"/>
+            </g>
+            
+            <text x="400" y="250" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="white" letter-spacing="3" opacity="0.5" font-weight="600">
+                RESEARCH CENTER FOR OVERCOMING DEMENTIA
+            </text>
+        </svg>
+        <h1>RECODE WEEKLY</h1>
+        <div class="subtitle">분당서울대학교병원 치매극복연구센터 | 2026.11.26</div>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-number">37</div>
+            <div>이번 주 논문</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">13</div>
+            <div>High Impact</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">7</div>
+            <div>주목할 논문</div>
+        </div>
+    </div>
+
+    <section class="section"><h2 class="section-title">✍️ 이번 호 에디터 노트</h2><p style="line-height: 1.8; margin: 0 0 12px;">이번 호 RECODE WEEKLY에서는 표적 치료 전략의 최신 지평과 함께 체액 바이오마커를 통한 정밀 진단의 진전이 두드러집니다. Nature Reviews Drug Discovery는 알츠하이머병 치료를 위한 TREM2 작용제의 기전을 조명하며 질환 조절 치료제 개발의 새로운 흐름을 짚었습니다. 아울러 JAMA에는 만성 외상성 뇌병증(CTE)의 타우 엉킴 신경병리학을 반영하고 다양한 타우병증 전반에서 잠재력을 지닌 바이오마커로서 혈장 eMTBR-tau를 평가한 주요 연구들이 나란히 게재되었습니다. 여기에 입원 중 발생한 섬망과 장기적인 인지 기능 저하 간의 연관성을 다룬 임상 보고까지 더해져, 치료 표적 발굴부터 임상 현장의 위험 인자 추적까지 아우르는 다층적인 통찰을 제공합니다.</p></section>
+
+    <section class="section">
+        <h2 class="section-title">🔥 High Impact Papers (IF > 30)</h2>
+        
+            <div class="paper high-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">1. TREM2 agonist to treat Alzheimer disease.</h3>
+                        <div class="korean-title">→ 알츠하이머병 치료를 위한 TREM2 작용제.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 101.8</span>
+                        <span class="badge journal-badge">Nature reviews. Drug discovery</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Sarah Crunkhorn (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43073340/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1038/d41573-026-00185-4" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>초록이 제공되지 않았습니다.</p>
+                </div>
+            </div>
+            
+            <div class="paper high-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">2. Delirium During Hospitalization Linked to Long-Term Cognitive Decline.</h3>
+                        <div class="korean-title">→ 입원 중 섬망은 장기적인 인지 기능 저하와 관련이 있다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 55.0</span>
+                        <span class="badge journal-badge">JAMA</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Sari Richmond (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43062844/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1001/jama.2026.24051" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>초록이 제공되지 않았습니다.</p>
+                </div>
+            </div>
+            
+            <div class="paper high-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">3. Plasma eMTBR-tau as a Biomarker for Chronic Traumatic Encephalopathy Tau Tangle Neuropathology.</h3>
+                        <div class="korean-title">→ 만성 외상성 뇌병증 타우 엉킴 신경병리학의 바이오마커로서의 혈장 eMTBR-tau.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 55.0</span>
+                        <span class="badge journal-badge">JAMA</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Annalise E Miner, Thor D Stein, Ann C McKee et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43056497/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13786100/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>만성 외상성 뇌병증(CTE)은 생체 내에서 CTE 신경병리학적 특징을 나타내는 바이오마커가 없어 생전에 정확하게 진단할 수 없는 신경퇴행성 질환입니다. 본 연구는 CTE 타우 엉킴 신경병리학적 특징의 바이오마커 후보로서 혈장 내인성 절단 미세소관 결합 부위 타우(eMTBR-tau)를 평가하고자 했습니다. 이 사례 연구에는 2008년 4월 17일부터 보스턴 대학교에서 임상 연구에 참여하여 혈액 검사를 완료한 전직 미식축구 선수 21명이 포함되었으며, 이들은 이후 사망하여 뇌를 기증했고 2026년 10월 9일까지 부검이 완료되었습니다. 혈장 eMTBR-tau는 핵산 결합 면역샌드위치 분석법(NALI-ISA)으로 측정하였고, 혈장 인산화 타우 217(p-tau217)은 SP-X(n=20)와 Elecsys(n=1)를 이용하여 측정하였습니다. CTE의 상태 및 병기를 분석에 포함했습니다. 누적 신경병리학적 타우 부담 점수는 0에서 33까지 다양했으며(점수가 높을수록 타우 부담이 높음, 0은 타우 부담 없음), 21명의 남성 뇌 기증자(혈액 채취 시 중앙 연령, CTE 양성: 68세[사분위 범위, 61-77세]; CTE 음성: 49세[사분위 범위, 47-56세]) 중 18명이 신경병리학적으로 CTE 진단을 받았습니다. 이 중 16명은 고단계 CTE(4단계=8명, 3단계=8명) 진단을 받았고, 2명은 저단계 CTE(2단계=1명, 1단계=1명) 진단을 받았습니다. CTE 양성 참가자 5명은 중등도 또는 고단계 알츠하이머병 신경병리학적 변화(ADNC)를 보였습니다. 혈장 eMTBR-tau 농도는 CTE 양성 참가자(중앙값, 0.019 pg/mL [사분위 범위, 0.004-0.030])에서 CTE 음성 참가자(0.001 pg/mL [사분위 범위, 0.001-0.001])에 비해 유의하게 높았습니다(β = 1.61 [95% 신뢰 구간, 0.51-2.70]). 혈장 eMTBR-tau 농도는 ADNC를 동반한 CTE 양성 참가자에서 가장 높았고(0.082 pg/mL [사분위 범위, 0.059-0.131]), ADNC가 없는 고단계 CTE 환자(n=11)에서는 중간 정도였습니다(중앙값, 0.009 pg/mL [사분위 범위, 0.004-0.021]). 고단계 CTE 환자에서 혈장 eMTBR-tau 농도는 저단계 CTE 환자(중앙값, 0.001 pg/mL [사분위 범위, 0.001-0.002]; β = 1.79 [95% CI, 0.45-3.13]) 또는 CTE가 없는 환자(중앙값, 0.001 pg/mL [사분위 범위, 0.001-0.001]; β = 1.78 [95% CI, 0.85-2.71])에 비해 유의하게 높았습니다(중앙값, 0.021 pg/mL [사분위 범위, 0.006-0.038]). 동반 질환으로 ADNC가 있는 5례를 제외한 후에도 이러한 차이는 유의하게 유지되었습니다. 혈장 eMTBR-tau 농도는 11개 뇌 영역에 걸쳐 누적된 신경병리학적 타우 부담 점수와 유의한 상관관계를 보였다(β = 0.71 [95% CI, 0.38-1.05]). 혈장 p-tau217 농도는 eMTBR-tau와 양의 상관관계를 보였지만(β = 0.68 [95% CI, 0.32-1.04]), CTE와는 상관관계가 없었다. ADNC 동반병리가 없는 참가자의 경우 p-tau217 농도는 음수 범위(n = 11) 또는 중간 범위(n = 5)에 속했다. ADNC가 있는 참가자 4명은 p-tau217 농도가 양수 범위에 속했고, 1명은 중간 범위에 속했다. 고단계 CTE 환자는 저단계 또는 CTE가 없는 참가자보다 혈장 eMTBR-tau 농도가 더 높았다. 혈장 eMTBR-tau 농도는 CTE와 ADNC를 동반한 환자에서 가장 높았습니다. 혈장 eMTBR-tau는 고단계 CTE 타우 엉킴 신경병증의 유용한 바이오마커 후보가 될 수 있습니다. 혈장 eMTBR-tau의 CTE 신경병증에 대한 전반적인 진단 정확도와 특이성, 그리고 관련 예후 및 임상적 의미를 확립하기 위해서는 더 많은 부검 및 임상 검증 연구가 필요합니다.</p>
+                </div>
+            </div>
+            
+            <div class="paper high-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">4. Plasma eMTBR-Tau as a Potential Biomarker Across Tauopathies.</h3>
+                        <div class="korean-title">→ 혈장 eMTBR-Tau는 다양한 타우병증에서 잠재적 바이오마커로 활용될 수 있다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 55.0</span>
+                        <span class="badge journal-badge">JAMA</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Carla Palleis, Günter U Höglinger (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43056493/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1001/jama.2026.24588" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>초록이 제공되지 않았습니다.</p>
+                </div>
+            </div>
+            
+            <div class="paper high-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">5. Annual Dementia Incidence May Reach 25 Million by 2050.</h3>
+                        <div class="korean-title">→ 2050년까지 연간 치매 발병률이 2500만 명에 달할 수 있다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 55.0</span>
+                        <span class="badge journal-badge">JAMA</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Sari Richmond (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/42961441/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1001/jama.2026.20037" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>초록이 제공되지 않았습니다.</p>
+                </div>
+            </div>
+            
+            <div class="paper high-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">6. Peroxiredoxin 3 deficiency promotes age-dependent dopaminergic neurodegeneration with mitochondrial redox abnormalities and oxidized dopamine-associated fluorescence.</h3>
+                        <div class="korean-title">→ 페록시레독신 3 결핍은 미토콘드리아 산화환원 이상 및 산화된 도파민 관련 형광을 동반하는 연령 의존성 도파민성 신경퇴행을 촉진합니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 52.7</span>
+                        <span class="badge journal-badge">Signal transduction and targeted therapy</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Seong Keun Sonn, Jee-Hyun Um, Minseo Woo et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43058128/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13785594/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>초록이 제공되지 않았습니다.</p>
+                </div>
+            </div>
+            
+            <div class="paper high-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">7. Publisher Correction: Generational gains in cognitive capacity and dementia incidence rates in Western countries.</h3>
+                        <div class="korean-title">→ 출판사 정정: 서구 국가의 세대별 인지 능력 향상 및 치매 발병률.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 50.0</span>
+                        <span class="badge journal-badge">Nature medicine</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Anders M Fjell, Edvard O S Grødem, Gabriela Lunansky et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43079096/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://www.nature.com/articles/s41591-026-04824-6.pdf" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>초록이 제공되지 않았습니다.</p>
+                </div>
+            </div>
+            
+            <div class="paper high-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">8. Menopause can speed up brain ageing - hormone therapy might protect it.</h3>
+                        <div class="korean-title">→ 폐경기는 뇌 노화를 가속화할 수 있으며, 호르몬 치료가 뇌를 보호하는 데 도움이 될 수 있습니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 48.5</span>
+                        <span class="badge journal-badge">Nature</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Rachel Fieldhouse (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43079029/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1038/d41586-026-03667-y" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>초록이 제공되지 않았습니다.</p>
+                </div>
+            </div>
+            
+            <div class="paper high-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">9. You can't always get where you want: Selective protein entry into the brain.</h3>
+                        <div class="korean-title">→ 원하는 곳에 항상 도달할 수는 없다: 선택적 단백질의 뇌 침투.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 42.5</span>
+                        <span class="badge journal-badge">Cell</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Madison Sangster, Frederick C Bennett, Mariko L Bennett (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43085329/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.cell.2026.09.025" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>뇌 건강은 신경독소를 차단하면서 필수 단백질은 통과시키는 혈뇌장벽에 달려 있지만, 어떤 단백질이 이 장벽을 통과하는지는 아직 제대로 알려져 있지 않습니다. 이번 Cell지에 실린 논문에서 Zhou와 동료들은 뇌 혈장 단백질체를 규명하고 신경퇴행성 질환에서 단백질 수송이 선택적으로 변화한다는 것을 보여줍니다.</p>
+                </div>
+            </div>
+            
+            <div class="paper high-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">10. Genome writing reveals SVA retrotransposon consequences in X-linked dystonia-parkinsonism.</h3>
+                        <div class="korean-title">→ 유전자 조작을 통해 X 염색체 연관 근긴장 이상-파킨슨병에서 SVA 역전사인자의 영향이 밝혀졌습니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 42.5</span>
+                        <span class="badge journal-badge">Cell</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Weimin Zhang, Yu Zhao, Priya Prakash et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43057230/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13787558/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>인간 레트로트랜스포손 삽입은 종종 질병과 연관됩니다. 신경퇴행성 X염색체 연관 근긴장 이상-파킨슨병(XDP)의 경우, 인간 특이적 SINE-VNTR-Alu(SVA) 서브패밀리 F 레트로트랜스포손이 TAF1 유전자의 32번 인트론에 삽입되었습니다. 본 연구에서는 마우스 Taf1 대립유전자의 일부를 해당 78kb 크기의 XDP 환자 유래 TAF1 대립유전자로 유전체적으로 재작성했습니다. 마우스 배아줄기세포(mESC)에서, 하이브리드 유전자 구조가 아닌 인트론 내 SVA의 존재는 hyTAF1(하이브리드 TAF1 mRNA) 수준을 감소시킵니다. 이는 프로모터에 TATA 박스가 풍부한 유전자들의 전사적 하향 조절을 유도하고 세포사멸을 촉발합니다. 크로마틴 및 전사체 분석 결과, 인트론 내 SVA는 활발하게 전사되어 전사 연장을 방해하는 장벽을 형성하는 것으로 나타났습니다. 생쥐에서 신경 세포 계열 TAF1의 인간화는 2개월 이내에 수컷 자손의 사망을 초래했습니다. XDP 수컷 생쥐는 XDP 환자에게서 나타나는 것과 동일한 뇌 영역인 선조체를 중심으로 심각한 위축을 보였습니다. 마지막으로, CRISPRα 매개 hyTAF1 활성화는 mESC의 생존력을 회복시켰으며, 이는 TAF1 전사 촉진이 치료적 접근법이 될 수 있음을 시사합니다.</p>
+                </div>
+            </div>
+            
+            <div class="paper high-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">11. Myelin pathology is a key feature of X-linked dystonia-parkinsonism.</h3>
+                        <div class="korean-title">→ 미엘린 병리는 X염색체 연관 근긴장 이상-파킨슨병의 주요 특징입니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 42.5</span>
+                        <span class="badge journal-badge">Cell</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Priya Prakash, Kerry C Limberg, Weimin Zhang et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43057229/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1101/2025.10.07.680990" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>X-연관 근긴장 이상-파킨슨병(XDP)은 주로 필리핀계 남성에게 발생하는 성인 발병 운동 장애입니다. 이 질환은 TATA-box 결합 단백질 관련 인자 1(TAF1) 유전자에 SINE-가변 반복 서열(VNTR)-Alu 서브패밀리 F(SVA_F) 레트로트랜스포손이 삽입되어 발생합니다. XDP 연구의 주요 장애물 중 하나는 동물 모델의 부족이었습니다. 본 연구에서는 병원성 SVA_F를 포함하는 하이브리드 마우스-인간 Taf1/TAF1 유전자(hyTAF1)를 보유한 조건부 인간화 XDP 마우스 모델을 개발했습니다. Nestin+ 세포에서 hyTAF1을 활성화시킨 결과, 생성된 XDP 수컷 마우스는 심각한 운동 장애와 선조체 위축을 포함한 인간 XDP의 특징을 재현했습니다. 전사체 분석, 조직학적 분석 및 전자 현미경 분석을 통해 희소돌기세포 계열 세포의 감소와 미엘린 파괴가 관찰되었습니다. 이와 일관되게, XDP 환자의 사후 뇌 조직 검사에서도 내측 전전두엽 피질의 수초 손실을 포함한 유사한 수초 병리가 관찰되었습니다. 이러한 결과는 희소돌기세포 기능 장애와 수초 손실이 XDP의 주요 원인임을 밝혀내어, 이 질환의 발병 기전에 대한 새로운 통찰력을 제공합니다.</p>
+                </div>
+            </div>
+            
+            <div class="paper high-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">12. The blood-brain barrier imports diverse neuroprotective proteins through pathways impaired early in Alzheimer's disease models.</h3>
+                        <div class="korean-title">→ 혈뇌장벽은 알츠하이머병 모델에서 초기 단계에 손상되는 경로를 통해 다양한 신경 보호 단백질을 유입시킨다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 42.5</span>
+                        <span class="badge journal-badge">Cell</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Haoyue Zhou, Jason C Maynard, Alexander J Pennacchio et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43014307/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://www.cell.com/cell/pdf/S0092-8674(26)01326-7.pdf" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>혈뇌장벽(BBB)은 주로 배제하는 물질로 정의되어 왔지만, 생리적인 혈액-뇌 단백질 수송의 규모와 기능은 여전히 대부분 알려지지 않았습니다. 생체직교 프로테오믹스(bioorthogonal proteomics)를 사용하여, 우리는 건강한 BBB가 191개의 혈장 단백질을 샘플링하고 그중 92개만 뇌 실질로 통과시킨다는 것을 발견했습니다. 운반 및 대사 기능이 풍부한 이 단백질들은 특정 뇌 세포 유형으로 이동하는데, 예를 들어 아포지단백질 A1(APOA1)은 성상세포로, 알파-1 항트립신(SERPINA1)은 미세아교세포로 이동합니다. 이러한 세포 유형 친화성은 BBB-뇌 실질 수용체 전달에 기반합니다. APOA1은 SR-B1을 통해 BBB를 통과하여 알츠하이머병 위험 유전자 중 하나인 성상세포의 ATP 결합 카세트 수송체 A1(ABCA1)과 결합하여 콜레스테롤 유출을 촉진하고 시냅스 안정성을 유지합니다. LPS 유도에 의한 비특이적 누출과는 달리, 초기 단계의 5xFAD 마우스는 APOA1 흡수 감소와 SERPINA1 흡수 증가를 특징으로 하는 선택적 혈뇌장벽 수송 재구조화를 보인다. 간에서 APOA1을 과발현시키면 5xFAD 뇌에서 APOA1이 회복되어 성상세포, 시냅스 및 행동 결함이 개선된다. 이러한 연구 결과는 혈뇌장벽이 뇌 건강을 위해 신경 보호 순환 단백질을 선택적으로 수송하는 인터페이스라는 점을 새롭게 조명한다.</p>
+                </div>
+            </div>
+            
+            <div class="paper high-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">13. A pericyte-to-myofibroblast transition links APOE4 to cerebrovascular degeneration.</h3>
+                        <div class="korean-title">→ 혈관주위세포에서 근섬유아세포로의 전환은 APOE4 유전자와 뇌혈관 퇴행성 질환을 연관시킨다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 42.5</span>
+                        <span class="badge journal-badge">Cell</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Braxton R Schuldt, Dominic Haworth-Staines, Andrea Perez-Arevalo et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/42785300/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13698807/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>뇌혈관 질환은 알츠하이머병(AD)의 주요 특징이지만, 그 기전은 아직 제대로 이해되지 않고 있습니다. 가장 강력한 유전적 AD 위험 인자인 아포리포단백질 E4(APOE4)는 혈관 아밀로이드 침착 및 섬유화를 포함한 뇌혈관 퇴행과 관련이 있습니다. APOE4가 뇌혈관 병리를 어떻게 촉진하는지 밝히기 위해, 우리는 인간 뇌 혈관의 단일 세포 전사체 아틀라스를 구축했습니다. APOE4 보유자에서는 혈관주위세포의 수가 유의하게 감소했으며, 수축 및 세포외 기질 유전자를 동시에 발현하는 근섬유모세포 유사 세포 집단이 나타났습니다. 면역염색을 통해 APOE4 보유 인간 및 마우스 뇌에서 비혈관성 근섬유모세포가 존재함을 확인했습니다. 본 연구에서는 APOE4 보유 혈관주위세포가 피브로넥틴을 분비하는 근섬유모세포로 전환되어 혈관 아밀로이드 축적을 촉진함을 보여줍니다. 전산 및 실험 분석을 통해, 이러한 혈관주위세포-근섬유모세포 전환의 주요 원인으로 형질전환 성장인자 β(TGF-β) 신호전달의 증가를 확인했습니다. TGF-β 억제는 APOE3 수준에 맞춰 혈관주위세포 피복을 회복시키고 혈관 섬유화 및 아밀로이드 생성을 감소시켜, APOE4와 알츠하이머병의 뇌혈관 병리를 연결하는 표적 가능한 메커니즘을 밝혀냈다.</p>
+                </div>
+            </div>
+            
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">📊 주목할 만한 논문들</h2>
+        
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">1. Tracing genetic risk of neurodegenerative disease through variants affecting microglial function.</h3>
+                        <div class="korean-title">→ 미세아교세포 기능에 영향을 미치는 변이를 통해 신경퇴행성 질환의 유전적 위험을 추적합니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 29.0</span>
+                        <span class="badge journal-badge">Nature genetics</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                     (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43058211/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1038/s41588-026-02839-w" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>초록이 제공되지 않았습니다.</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">2. Biophysical brain twins map the phenotype-expotype architecture of ageing and dementia.</h3>
+                        <div class="korean-title">→ 생물물리학적 뇌 쌍둥이를 통해 노화 및 치매의 표현형-노출형 구조를 규명하다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 26.6</span>
+                        <span class="badge journal-badge">Nature biomedical engineering</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Rubén Herzog, Fernando Lehue, Agustina Legaz et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43073348/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1038/s41551-026-01823-3" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>생물물리학적 전뇌 모델은 신경 역학과 생물학적-환경적 변이 사이의 인과 관계를 밝혀낼 수 있지만, 이러한 요인들이 어떻게 기계적 역학에 내재되는지를 설명하는 틀은 아직 없습니다. 본 연구 결과는 개별화된 생물물리학적 쌍둥이 모델을 통해 표현형-노출체 변이를 구체화하여, 컴퓨터 시뮬레이션을 통해 메커니즘을 검증하고 모델 기반 개입 가능성을 모색할 수 있도록 합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">3. Chronic Stress-Triggerable Nanoprodrugs Ameliorate Metabolic Abnormalities Driven by Hypothalamic-Pituitary-Adrenal Axis Dysregulation in Early Alzheimer's Disease.</h3>
+                        <div class="korean-title">→ 만성 스트레스에 의해 유발되는 나노 전구약물이 초기 알츠하이머병에서 시상하부-뇌하수체-부신 축 기능 장애로 인한 대사 이상을 개선합니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 16.0</span>
+                        <span class="badge journal-badge">ACS nano</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Xiaomeng Yu, Fan Yang, Yining Liu et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43076574/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1021/acsnano.6c14806" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>만성 스트레스로 인한 시상하부-뇌하수체-부신(HPA) 축의 기능 장애는 뇌 에너지 대사 장애를 유발하여 알츠하이머병(AD)의 발병 및 진행을 가속화하는 중요한 초기 위험 인자입니다. 만성 스트레스에 노출된 어린 아밀로이드 전구 단백질/프레세닐린 1(APP/PS1) 형질전환 마우스 모델에서, 이러한 중재는 뇌 에너지 결핍과 아밀로이드-β(Aβ) 축적을 완화시켜 궁극적으로 우울증 유사 행동 및 인지 기능 저하를 개선할 수 있습니다. 이는 만성 스트레스 위험이 높은 사람들에게 AD의 조기 예방 및 유연한 관리를 위한 유망한 접근법을 제시합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">4. Full-Length Protein Classification through Sequence Reading by Solid-State Subnanopores.</h3>
+                        <div class="korean-title">→ 고체 상태 서브나노기공을 이용한 서열 판독을 통한 전체 길이 단백질 분류.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 16.0</span>
+                        <span class="badge journal-badge">ACS nano</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Bin Meng, Ziyan Zhang, Jindong Li et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43076559/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1021/acsnano.6c13124" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>나노포어를 이용한 전체 길이 단백질 시퀀싱은 이온 전류를 이용한 아미노산 지문 분석의 정확도 부족과 이론적 모델의 부재로 인해 어려운 과제입니다. 분자 동역학 시뮬레이션 결과, 협착 부위 근처의 하전된 측쇄가 움직이면서 인접한 잔기의 부피 배제를 조절하여, 전위 방향에 따라 변화하는 서열 맥락 의존적 신호를 생성하는 것으로 나타났습니다. 고체 상태의 서브나노포어는 혼합물에서 단일 분자 단백질의 분류 및 서열 추출을 위한 간편한 전략을 제공합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">5. Microglial SIRT3 restrains maladaptive inflammatory-phagocytic activation and neuronal vulnerability in acute tau models.</h3>
+                        <div class="korean-title">→ 미세아교세포의 SIRT3는 급성 타우 모델에서 부적응성 염증-식세포 활성화 및 신경세포 취약성을 억제합니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 15.2</span>
+                        <span class="badge journal-badge">Translational neurodegeneration</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Xia Wang, Haihong Cao, Jiangyue Ling et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43074019/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13791845/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>타우 병리는 알츠하이머병(AD) 및 관련 타우병증의 특징적인 소견입니다. 전사체 프로파일링 및 기능적 대사 분석은 스트레스 및 미세환경 반응성 전사 프로그램의 활성화와 함께 해당 과정 편향 대사로의 전환을 추가적으로 보여주었습니다. 이러한 연구 결과는 SIRT3 의존성 미토콘드리아 조절이 타우 관련 스트레스에 대한 미세아교세포 반응의 중요한 구성 요소임을 밝히고, 대사 기능 장애가 타우 관련 신경퇴행성 질환에서 미세아교세포 부적응에 어떻게 기여하는지 추가적으로 연구할 수 있는 틀을 제공합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">6. Multiplex proteomics of cerebrospinal fluid reveals markers of clinical and neuropathological heterogeneity in Lewy body dementia.</h3>
+                        <div class="korean-title">→ 뇌척수액의 다중 단백질체 분석을 통해 루이체 치매의 임상적 및 신경병리학적 이질성을 나타내는 지표를 밝혀냈다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 14.6</span>
+                        <span class="badge journal-badge">Science translational medicine</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Lenora Higginbotham, Saima Rathore, Anantharaman Shantaraman et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43084645/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1126/scitranslmed.adz7369" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>파킨슨병 치매(PDD)와 루이체 치매(DLB)를 포함하는 루이체 치매(LBD)는 복잡한 임상적 및 신경병리학적 이질성을 나타내는 확립된 생체액 표지자가 부족합니다. 임상적으로 진단된 LBD는 시냅스, 염증 및 혈관 기능 장애를 포함한 광범위한 병태생리학적 기전에 걸쳐 수많은 단백질의 변화를 보였습니다. 이러한 결과는 LBD의 질병 이질성을 나타내는 후보 뇌척수액 표지자를 식별하는 데 있어 다중 단백질체 분석의 유용성을 강조하며, 이는 진단 및 관리에 있어 정확도를 향상시킬 수 있습니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">7. MCOLN1/TRPML1 regulates lysosomal acidification through Ca2+-CAMK2/CaMKII-DMXL1-mediated V-ATPase assembly in cellular and mouse models of Alzheimer disease.</h3>
+                        <div class="korean-title">→ MCOLN1/TRPML1은 알츠하이머병의 세포 및 마우스 모델에서 Ca2+-CAMK2/CaMKII-DMXL1 매개 V-ATPase 조립을 통해 리소좀 산성화를 조절합니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 14.3</span>
+                        <span class="badge journal-badge">Autophagy</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Qian Liu, Zhi-Ting Fang, Xue-Xiang Rui et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43097001/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1080/15548627.2026.2761800" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>알츠하이머병(AD)은 진행성 인지 기능 저하와 아밀로이드 베타(Aβ) 병리를 특징으로 하며, 자가포식-리소좀 기능 장애가 초기 병인 사건으로 작용한다는 증거가 점차 나타나고 있습니다. 본 연구에서는 리소좀 Ca2+ 채널인 MCOLN1/TRPML1(뮤코리핀 TRP 양이온 채널 1)이 AD 환자, 5xFAD(5가지 가족성 알츠하이머병 돌연변이) 마우스, 그리고 인간 APP695를 안정적으로 발현하는 신경모세포종 Neuro-2a 세포(N2a-APP)의 해마에서 지속적으로 하향 조절됨을 확인했습니다. 이러한 결과는 MCOLN1이 AD에서 리소좀 기능의 잠재적 조절자임을 시사하며, MCOLN1의 기능을 회복시키는 것이 유망한 치료 전략이 될 수 있음을 보여줍니다. 약어: 5xFAD: 5가지 가족성 알츠하이머병 돌연변이; AAV: 아데노 관련 바이러스; Aβ: 아밀로이드 베타; AD: 알츠하이머병; AHR: 아릴 탄화수소 수용체; ALP: 자가포식-리소좀 경로; ANOVA: 분산 분석; APP: 아밀로이드 베타 전구 단백질; ARNT: 아릴 탄화수소 수용체 핵 전위인자; ATF2: 활성화 전사 인자 2; ATP6V0C: ATPase H+ 수송 V0 서브유닛 c; ATP6V1A: ATPase H+ 수송 V1 서브유닛 A; BDNF: 뇌 유래 신경영양인자; CA1: 암모니아뿔 1; CA3: 암모니아뿔 3; CAMK2/CaMKII: 칼슘/칼모듈린 의존성 단백질 키나제 II; CAMK2A: 칼슘/칼모듈린 의존성 단백질 키나제 II 알파; CAMKK2: 칼슘/칼모듈린 의존성 단백질 키나제 2; ChIP: 크로마틴 면역침전법; Co-IP: 공동 면역침전법; CQ: 클로로퀸; CTSB: 카텝신 B; CTSD: 카텝신 D; DG: 치상회; DMEM: Dulbecco 변형 Eagle 배지; DMXL1: dmx 유사 1; ELISA: 효소결합면역흡착법; ER: 소포체; ETS1: ETS 원종양유전자 1, 전사인자; FC: 공포 조건화; Fluo-4 AM: Fluo-4 아세톡시메틸 에스테르; GAPDH: 글리세르알데히드-3-인산 탈수소효소; GPN: 글리실-L-페닐알라닌 2-나프틸아미드; HBSS: Hanks 평형염 용액; IF: 면역형광; IHC: 면역조직화학; KD: 녹다운; LAMP1: 리소좀 관련 막 단백질 1; LZK: 류신 지퍼 키나제; MAP1LC3/LC3: 미세소관 관련 단백질 1 경쇄 3; MCOLN1/TRPML1: 뮤코리핀 TRP 양이온 채널 1; ML-SA1: 뮤코리핀 합성 작용제 1; MTORC1: 라파마이신 복합체 1의 기계적 표적; MWM: 모리스 수중 미로; N2a: 신경모세포종 Neuro-2a; N2a-APP: 인간 APP695를 안정적으로 발현하는 신경모세포종 Neuro-2a 세포; NC: 비특이적 대조군; NH4Cl: 염화암모늄; NKX3-1: NK3 호메오박스 1; NOR: 새로운 물체 인식; PANTHOS: 독성 안토스; PBS: 인산염 완충 용액; PFA: 파라포름알데히드; PSEN1: 프레세닐린 1; PtdIns3P: 포스파티딜이노시톨-3-인산; qRT-PCR: 정량적 실시간 PCR; RBFOX3: RNA 결합 fox-1 동족체 3; SEM: 평균의 표준 오차; SQSTM1/p62: 세퀘스토솜 1; TBS: 트리스 완충 식염수; TBST: 트윈 20이 첨가된 트리스 완충 식염수; TEM: 투과 전자 현미경; TG: 탑시가르긴; V-ATPase: 액포성 H+-ATPase; WT: 야생형. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">📚 그 밖의 논문 (IF 10 이상)</h2>
+        <ol style="padding-left: 22px; margin: 0;"><li style="margin: 0 0 10px; line-height: 1.5;">Engineered autophagy receptors for selective protein clearance in neurodegeneration.<br><span style="color: #666; font-size: 13px;">Autophagy · IF 14.3 · <a href="https://pubmed.ncbi.nlm.nih.gov/43059118/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1080/15548627.2026.2767750" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Hierarchical Gene Regulatory Networks Improve Gene Prioritization in TWAS by Constraining Trans-Regulatory Search.<br><span style="color: #666; font-size: 13px;">Advanced science (Weinheim, Baden-Wurttemberg, Germany) · IF 14.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/43084765/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13806089/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">HspBp1 Promotes Tau Pathology and Cognitive Impairments by Inhibiting STUB1(CHIP)-Mediated Tau Ubiquitination.<br><span style="color: #666; font-size: 13px;">Advanced science (Weinheim, Baden-Wurttemberg, Germany) · IF 14.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/43080132/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13797386/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Targeting the Microglial ApoE-C1q Axis Modulates Synaptic Pruning Homeostasis to Ameliorate Traumatic Brain Injury-Induced Cognitive Impairment.<br><span style="color: #666; font-size: 13px;">Advanced science (Weinheim, Baden-Wurttemberg, Germany) · IF 14.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/43079210/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13796806/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Endogenous melatonin sustains cerebral mitochondrial biogenesis via SIRT1/PGC-1α signaling and protects against mitochondria-driven neurodegeneration.<br><span style="color: #666; font-size: 13px;">The Journal of clinical investigation · IF 13.6 · <a href="https://pubmed.ncbi.nlm.nih.gov/43056172/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="http://www.jci.org/articles/view/207965/files/pdf" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Spaceflight reshapes Alzheimer&#x27;s disease-associated molecular programs in human brain organoids.<br><span style="color: #666; font-size: 13px;">Science advances · IF 12.5 · <a href="https://pubmed.ncbi.nlm.nih.gov/43084677/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13801639/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Revisiting the role of fluorescent dyes in the detection of amorphous and amyloid aggregates: The quest continues.<br><span style="color: #666; font-size: 13px;">Biotechnology advances · IF 12.5 · <a href="https://pubmed.ncbi.nlm.nih.gov/43057593/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.biotechadv.2026.109102" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Heat Shock Proteinsshock proteins in Parkinson&#x27;s disease: A dynamic continuum from neuroprotection to pathology.<br><span style="color: #666; font-size: 13px;">Ageing research reviews · IF 12.4 · <a href="https://pubmed.ncbi.nlm.nih.gov/43078355/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.arr.2026.103454" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Targeting microglial senescence in brain ageing and Alzheimer&#x27;s disease: Mechanistic evidence and the therapeutic potential of natural products.<br><span style="color: #666; font-size: 13px;">Ageing research reviews · IF 12.4 · <a href="https://pubmed.ncbi.nlm.nih.gov/43057397/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.arr.2026.103449" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Genetic variants and domain-specific cognitive function in the Alzheimer&#x27;s disease continuum: A systematic review.<br><span style="color: #666; font-size: 13px;">Ageing research reviews · IF 12.4 · <a href="https://pubmed.ncbi.nlm.nih.gov/43057396/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.arr.2026.103448" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Astrocytic Hopx Overexpression Ameliorates Amyloid-β Plaque Burden and Cognitive Deficits in Alzheimer&#x27;s Disease Mouse Models.<br><span style="color: #666; font-size: 13px;">Molecular therapy : the journal of the American Society of Gene Therapy · IF 12 · <a href="https://pubmed.ncbi.nlm.nih.gov/43074483/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://www.biorxiv.org/content/biorxiv/early/2026/02/28/2026.02.27.708674.full.pdf" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Retraction notice to &quot;A CoQ10 analog ameliorates cognitive impairment and early brain injury after subarachnoid hemorrhage by regulating ferroptosis and neuroinflammation&quot; [Redox Biology 84 (2025) 103684].<br><span style="color: #666; font-size: 13px;">Redox biology · IF 11.9 · <a href="https://pubmed.ncbi.nlm.nih.gov/43073171/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.redox.2026.104488" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Basal forebrain atrophy links short-latency afferent inhibition to cognition in Parkinson&#x27;s disease.<br><span style="color: #666; font-size: 13px;">Brain : a journal of neurology · IF 11.7 · <a href="https://pubmed.ncbi.nlm.nih.gov/43095792/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1093/brain/awag281" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Longitudinal trajectories of plasma biomarkers, amyloid-β burden and cognitive decline in Alzheimer&#x27;s disease.<br><span style="color: #666; font-size: 13px;">Brain : a journal of neurology · IF 11.7 · <a href="https://pubmed.ncbi.nlm.nih.gov/43094361/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1093/brain/awag418" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Brain and spinal cord chronic neuroinflammation in multiple sclerosis: a large-scale post-mortem study and longitudinal MRI cohort study.<br><span style="color: #666; font-size: 13px;">EBioMedicine · IF 10.8 · <a href="https://pubmed.ncbi.nlm.nih.gov/43077917/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.ebiom.2026.106568" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Volume of the mammillary bodies and cognitive trajectories in preclinical Alzheimer&#x27;s disease.<br><span style="color: #666; font-size: 13px;">EBioMedicine · IF 10.8 · <a href="https://pubmed.ncbi.nlm.nih.gov/43063701/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.ebiom.2026.106564" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Stress granules: formation, biological functions, cellular signaling, diseases, and therapeutic targets.<br><span style="color: #666; font-size: 13px;">Molecular biomedicine · IF 10.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/43097245/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1186/s43556-026-00685-0" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li></ol>
+    </section>
+
+    <div class="footer">
+        <p>
+            <strong>RECODE WEEKLY</strong><br>
+            분당서울대학교병원 치매극복연구센터 주간 논문 리뷰<br>
+            Research Center for Overcoming Dementia, Seoul National University Bundang Hospital<br>
+            <br>
+            📧 문의: recode@snubh.org | 🌐 https://recode.snubh.org<br>
+            <br>
+            <em>이 뉴스레터는 매주 금요일 발행됩니다.</em>
+        </p>
+    </div>
+    <script type="application/json" id="recode-meta">{"date": "2026.11.26", "total": 37, "editor_note": "이번 호 RECODE WEEKLY에서는 표적 치료 전략의 최신 지평과 함께 체액 바이오마커를 통한 정밀 진단의 진전이 두드러집니다. Nature Reviews Drug Discovery는 알츠하이머병 치료를 위한 TREM2 작용제의 기전을 조명하며 질환 조절 치료제 개발의 새로운 흐름을 짚었습니다. 아울러 JAMA에는 만성 외상성 뇌병증(CTE)의 타우 엉킴 신경병리학을 반영하고 다양한 타우병증 전반에서 잠재력을 지닌 바이오마커로서 혈장 eMTBR-tau를 평가한 주요 연구들이 나란히 게재되었습니다. 여기에 입원 중 발생한 섬망과 장기적인 인지 기능 저하 간의 연관성을 다룬 임상 보고까지 더해져, 치료 표적 발굴부터 임상 현장의 위험 인자 추적까지 아우르는 다층적인 통찰을 제공합니다.", "editor_source": "gemini-3.8-flash", "highlights": [{"title": "TREM2 agonist to treat Alzheimer disease.", "title_ko": "알츠하이머병 치료를 위한 TREM2 작용제.", "journal": "Nature reviews. Drug discovery", "if": 101.8, "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43073340/", "fulltext": "https://doi.org/10.1038/d41573-026-00185-4", "is_oa": false}, {"title": "Delirium During Hospitalization Linked to Long-Term Cognitive Decline.", "title_ko": "입원 중 섬망은 장기적인 인지 기능 저하와 관련이 있다.", "journal": "JAMA", "if": 55.0, "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43062844/", "fulltext": "https://doi.org/10.1001/jama.2026.24051", "is_oa": false}, {"title": "Plasma eMTBR-tau as a Biomarker for Chronic Traumatic Encephalopathy Tau Tangle Neuropathology.", "title_ko": "만성 외상성 뇌병증 타우 엉킴 신경병리학의 바이오마커로서의 혈장 eMTBR-tau.", "journal": "JAMA", "if": 55.0, "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43056497/", "fulltext": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13786100/", "is_oa": true}]}</script>
+</body>
+</html>
