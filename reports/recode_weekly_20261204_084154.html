@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RECODE WEEKLY - 2026.12.04</title>
+    <style>
+        body {
+            font-family: -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+            line-height: 1.8;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            min-height: 220px;
+        }
+        .logo-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 650px;
+            height: 240px;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 3.5em;
+            font-weight: 900;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-family: 'Arial Black', sans-serif;
+        }
+        .header .subtitle {
+            font-size: 1.2em;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .stat {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .stat:hover {
+            transform: translateY(-5px);
+        }
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2a5298;
+        }
+        .section {
+            margin: 40px 0;
+        }
+        .section-title {
+            font-size: 1.8em;
+            color: #1e3c72;
+            border-bottom: 3px solid #2a5298;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .paper {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .paper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        .paper-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin: 0 0 10px 0;
+        }
+        .korean-title {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        .badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .if-badge {
+            background: #f0f8ff;
+            color: #2a5298;
+        }
+        .journal-badge {
+            background: #fff0f5;
+            color: #d1208a;
+        }
+        .meta-info {
+            font-size: 0.9em;
+            color: #666;
+            margin: 10px 0;
+        }
+        .korean-abstract {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .korean-abstract h4 {
+            margin: 0 0 10px 0;
+            color: #2a5298;
+        }
+        .high-if {
+            border-left: 4px solid #ff6b6b;
+        }
+        .mid-if {
+            border-left: 4px solid #4ecdc4;
+        }
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+        .footer a {
+            color: #2a5298;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <svg class="logo-bg" viewBox="0 0 800 240" xmlns="http://www.w3.org/2000/svg">
+            <!-- RECODE 로고 SVG -->
+            <g transform="translate(0, -30)">
+                <circle cx="80" cy="120" r="45" fill="white" opacity="0.3"/>
+                <rect x="45" y="90" width="70" height="60" rx="10" fill="white" opacity="0.3"/>
+                <circle cx="80" cy="100" r="15" fill="white" opacity="0.5"/>
+                <circle cx="65" cy="125" r="8" fill="white" opacity="0.5"/>
+                <circle cx="95" cy="125" r="8" fill="white" opacity="0.5"/>
+                <path d="M60 140 Q80 150 100 140" stroke="white" stroke-width="3" fill="none" opacity="0.5"/>
+            </g>
+            
+            <text x="400" y="170" font-family="Arial Black, sans-serif" font-size="85" font-weight="900" text-anchor="middle" fill="white" letter-spacing="-2">
+                <tspan opacity="0.35">RE</tspan><tspan opacity="1">CO</tspan><tspan opacity="0.35">DE</tspan>
+            </text>
+            
+            <g transform="translate(700, -30)">
+                <rect x="0" y="85" width="50" height="70" rx="8" fill="white" opacity="0.3"/>
+                <circle cx="25" cy="95" r="4" fill="white" opacity="0.5"/>
+                <rect x="10" y="105" width="30" height="3" rx="1.5" fill="white" opacity="0.5"/>
+                <rect x="10" y="115" width="30" height="3" rx="1.5" fill="white" opacity="0.5"/>
+                <rect x="10" y="125" width="20" height="3" rx="1.5" fill="white" opacity="0.5"/>
+                <rect x="10" y="135" width="25" height="3" rx="1.5" fill="white" opacity="0.5"/>
+                <rect x="10" y="145" width="15" height="3" rx="1.5" fill="white" opacity="0.5"/>
+            </g>
+            
+            <text x="400" y="250" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="white" letter-spacing="3" opacity="0.5" font-weight="600">
+                RESEARCH CENTER FOR OVERCOMING DEMENTIA
+            </text>
+        </svg>
+        <h1>RECODE WEEKLY</h1>
+        <div class="subtitle">분당서울대학교병원 치매극복연구센터 | 2026.12.04</div>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-number">89</div>
+            <div>이번 주 논문</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">6</div>
+            <div>High Impact</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">14</div>
+            <div>주목할 논문</div>
+        </div>
+    </div>
+
+    <section class="section"><h2 class="section-title">✍️ 이번 호 에디터 노트</h2><p style="line-height: 1.8; margin: 0 0 12px;">이번 호에서는 치매 위험 요인에 기반한 예방 전략의 재고찰과 질환의 이질성을 규명하려는 시도가 두드러집니다. The Lancet Neurology와 Nature Reviews Neurology는 위험도의 연속성을 고려한 치매 예방과 진료실에서의 위험 감소, 그리고 위험 요인과 실제 중재 사이의 격차 해소를 주요하게 짚었습니다. 아울러 Nature Reviews Neurology는 비기억 증상이 두드러지는 비정형 알츠하이머병의 이질성을 다축 프레임워크로 정의하였으며, Advanced Materials는 자유롭게 움직이는 모델에서 산화 스트레스를 고감도로 추적하는 잔광 영상 기술을 소개했습니다. 위험 평가부터 임상적 다양성과 첨단 영상 모니터링에 이르는 이번 최신 지견들이 연구와 진료 현장에 유의미한 통찰을 제공하기를 기대합니다.</p></section>
+
+    <section class="section">
+        <h2 class="section-title">🔥 High Impact Papers (IF > 30)</h2>
+        
+            <div class="paper high-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">1. Bridging the gap between dementia risk factors and interventions.</h3>
+                        <div class="korean-title">→ 치매 위험 요인과 치료법 사이의 격차를 해소합니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 45.5</span>
+                        <span class="badge journal-badge">The Lancet. Neurology</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Hedley C A Emsley, Sachin Mathur, Joanna M Wardlaw (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43051175/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/S1474-4422(26)00400-X" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>초록이 제공되지 않았습니다.</p>
+                </div>
+            </div>
+            
+            <div class="paper high-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">2. Bridging the gap between dementia risk factors and interventions.</h3>
+                        <div class="korean-title">→ 치매 위험 요인과 치료법 사이의 격차를 해소합니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 45.5</span>
+                        <span class="badge journal-badge">The Lancet. Neurology</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Katrin Seeher, Primrose Nyamayaro, Laura Garcia Diaz et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43051174/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/S1474-4422(26)00403-5" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>초록이 제공되지 않았습니다.</p>
+                </div>
+            </div>
+            
+            <div class="paper high-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">3. Rethinking recruitment to clinical trials in Alzheimer's disease.</h3>
+                        <div class="korean-title">→ 알츠하이머병 임상시험 참여자 모집 방식 재고.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 45.5</span>
+                        <span class="badge journal-badge">The Lancet. Neurology</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    The Lancet Neurology (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43051169/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/S1474-4422(26)00406-0" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>초록이 제공되지 않았습니다.</p>
+                </div>
+            </div>
+            
+            <div class="paper high-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">4. Dementia risk reduction can start in the doctor's office.</h3>
+                        <div class="korean-title">→ 치매 위험 감소는 병원에서부터 시작될 수 있습니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 33.1</span>
+                        <span class="badge journal-badge">Nature reviews. Neurology</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Miia Kivipelto, Francesca Mangialasche (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/42988917/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1038/s41582-026-01284-x" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>초록이 제공되지 않았습니다.</p>
+                </div>
+            </div>
+            
+            <div class="paper high-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">5. Rethinking dementia prevention for a continuum of risk.</h3>
+                        <div class="korean-title">→ 치매 예방에 대한 재고찰: 위험도의 연속성을 고려한 접근 방식.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 33.1</span>
+                        <span class="badge journal-badge">Nature reviews. Neurology</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Htet Lin Htun, Kaarin J Anstey (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/42773242/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1038/s41582-026-01273-0" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>초록이 제공되지 않았습니다.</p>
+                </div>
+            </div>
+            
+            <div class="paper high-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">6. Atypical Alzheimer disease: a multi-axis framework toward defining heterogeneity.</h3>
+                        <div class="korean-title">→ 비정형 알츠하이머병: 이질성을 정의하기 위한 다축 프레임워크.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 33.1</span>
+                        <span class="badge journal-badge">Nature reviews. Neurology</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Lea T Grinberg, Melissa E Murray (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/42760345/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1038/s41582-026-01267-y" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>알츠하이머병(AD)은 생물학적으로 뇌에 아밀로이드-β(Aβ) 플라크와 타우 신경섬유 엉킴이 존재하는 것으로 정의되지만, 이러한 병변이 모든 뇌 영역에 동일하게 영향을 미치는 것은 아닙니다. 전형적인 AD는 일반적으로 기억력 장애를 동반하는 반면, 후두엽 피질 위축, 언어상실형 원발성 진행성 실어증, 행동 및 실행 기능 장애형 AD, 피질기저 증후군을 포함한 비전형적인 형태의 AD는 기억력 장애 이외의 증상이 두드러지게 나타납니다. Aβ 바이오마커는 일반적으로 AD 병변의 존재를 확인하는 데 도움이 되는 반면, 국소적인 타우, 신경퇴행 및 기능 장애는 영향을 받는 신경망과 나타나는 증상을 더 밀접하게 추적합니다. 전형적인 AD보다 비교적 젊은 나이에 발병하는 경향이 있는 비전형적인 변형은 뉴런과 신경 회로의 선택적 취약성을 연구하는 인간 모델을 제공합니다. 또한 이러한 변형은 전체 Aβ 및 타우 축적량 외에 면역-신경교, 혈관, 단백질 처리, 시냅스 또는 유전적 요인이 국소적 취약성과 진행 속도에 영향을 미치는지 여부를 검증하는 데 도움이 됩니다. 본 리뷰에서는 임상, 신경병리학적, 영상, 유전학적 및 분자적 증거를 통합하여 보다 광범위한 알츠하이머병 스펙트럼 내에서 비정형 알츠하이머병을 설명합니다. 우리는 임상 표현형, 알츠하이머병의 생물학적 맥락(알츠하이머병 병리 및 동반 병리, 분자적 조절인자), 신경망 지형(영역별 패턴) 및 진행 속도(임상 및 바이오마커 진행 속도)를 포함하는 실용적인 다축 프레임워크를 제안합니다. 이 프레임워크는 진단 오류를 줄이고, 코호트의 비교 가능성을 높이며, 영향을 받는 뇌 신경망에 맞춘 결과 변수를 포함하는 임상시험을 지원할 수 있습니다.</p>
+                </div>
+            </div>
+            
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">📊 주목할 만한 논문들</h2>
+        
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">1. Correction to "Biomimetic Dendrimer-Peptide Conjugates for Early Multi-Target Therapy of Alzheimer's Disease by Inflammatory Microenvironment Modulation".</h3>
+                        <div class="korean-title">→ "염증성 미세환경 조절을 통한 알츠하이머병의 조기 다중 표적 치료를 위한 생체모방형 덴드리머-펩타이드 접합체" 논문에 대한 정정 사항입니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 26.8</span>
+                        <span class="badge journal-badge">Advanced materials (Deerfield Beach, Fla.)</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                     (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43128095/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1002/adma.75969" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>초록이 제공되지 않았습니다.</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">2. Peroxynitrite-Activated Afterglow Imaging of Oxidative Stress in Freely Moving Alzheimer's Disease Mice.</h3>
+                        <div class="korean-title">→ 자유롭게 움직이는 알츠하이머병 쥐에서 과산화질소 활성화 잔광 영상 기법을 이용한 산화 스트레스 연구.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 26.8</span>
+                        <span class="badge journal-badge">Advanced materials (Deerfield Beach, Fla.)</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Hongzhen Wang, Yun Zhang, Hongyong Zheng et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43104626/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/adma.75854" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>산화 스트레스는 알츠하이머병(AD) 진단의 중요한 바이오마커이지만, 깨어 있는 상태에서 자유롭게 움직이는 동물에서 산화 스트레스를 민감하고 신뢰할 수 있게 모니터링하는 것은 여전히 큰 과제입니다. 본 연구에서 개발한 잔광 프로브는 닭 조직을 최대 4.0cm 깊이까지 투과하여 이미징할 수 있게 해주고, 89ms 이내에 빠른 신호 획득이 가능하며, 0.18mW/cm2의 초저전력 조사 조건에서도 활성화가 가능합니다. 더 나아가, TD-PON 나노입자의 빠른 잔광 획득 특성을 이용하여 자유롭게 움직이는 APP/PS1 AD 마우스에서 ONOO- 매핑을 수행하였고, 마취가 뇌의 산화 스트레스 신호를 약화시킨다는 것을 확인했습니다. 이는 여기-분리형 활성화 잔광 프로브가 깨어 있는 동물에서 산화 스트레스를 정확하게 보고할 수 있음을 보여줍니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">3. Self-Propelling Nitric Oxide-Releasing Nanoraft for Nonpharmaceutical Amelioration of Vascular Dementia.</h3>
+                        <div class="korean-title">→ 혈관성 치매의 비약물적 개선을 위한 자가 추진형 산화질소 방출 나노래프트.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 26.8</span>
+                        <span class="badge journal-badge">Advanced materials (Deerfield Beach, Fla.)</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Xinhai Mo, Zhirong Zhang, Jiahuan Xu et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43104608/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/adma.75786" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>혈관성 치매(VD)는 인류의 건강에 심각한 위협을 가하는 세계적인 보건 문제로 대두되고 있습니다. 또한, VD 모델 동물에 NO 구동형 압전 나노래프트를 투여했을 때 행동 및 인지 장애가 현저하게 완화되었습니다. 본 연구는 혈관성 치매에 대한 효과적인 치료법으로서 자가 추진형 나노래프트를 개발하는 새로운 패러다임을 제시합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">4. The role of circadian clock dysfunction in Alzheimer disease pathogenesis.</h3>
+                        <div class="korean-title">→ 알츠하이머병 발병기전에서 생체 시계 기능 장애의 역할.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 26.7</span>
+                        <span class="badge journal-badge">Nature reviews. Neuroscience</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Ashish Sharma, Erik S Musiek (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43104072/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1038/s41583-026-01104-7" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>생체 시계는 포유류의 행동, 생리 및 유전자 발현에 24시간 주기를 생성합니다. 마지막으로, 향후 장기적인 인체 연구와 세포 유형별 실험에서 답을 찾아야 할 질문들을 제시합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">5. Post-traumatic stress disorder: pathogenesis, epidemiological characteristics, animal models, and potential therapeutic strategies.</h3>
+                        <div class="korean-title">→ 외상 후 스트레스 장애: 병인, 역학적 특성, 동물 모델 및 잠재적 치료 전략.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 22.9</span>
+                        <span class="badge journal-badge">Military Medical Research</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Faith Nguyen, Ashok K Shetty (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/41953056/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13054577/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>외상 후 스트레스 장애(PTSD)는 군인들에게 특히 많이 발생하는 복합적인 신경행동 장애입니다. 군인들은 폭발로 인한 부상 위험이 높으며, 이는 종종 외상성 뇌손상(TBI)으로 이어집니다. 본 논문은 기존 모델의 한계를 지적하고 뇌손상과 PTSD를 연결하는 기전을 규명하기 위한 향후 연구 방향을 제시합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">6. tDCS improves early Alzheimer's disease by synaptic vesicle fusion and release.</h3>
+                        <div class="korean-title">→ tDCS는 시냅스 소포 융합 및 방출을 통해 초기 알츠하이머병 증상을 개선합니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 22.9</span>
+                        <span class="badge journal-badge">Military Medical Research</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Yue-Yang Zhuang, Jia-Min Yan, Tie-Cheng Wu et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/41953054/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13054575/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>알츠하이머병(AD)의 초기 징후 중 하나인 작업 기억력 결손은 배측 전두엽 피질(DLPFC)의 비정상적인 신경 활동과 밀접하게 관련되어 있습니다. 이러한 메커니즘이 tDCS를 통해 초기 AD 유사 작업 기억력 장애가 개선되는 기저 원리입니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">7. TET2-mutant myeloid cells mitigate Alzheimer's disease progression via CNS infiltration and enhanced phagocytosis in mice.</h3>
+                        <div class="korean-title">→ TET2 돌연변이 골수 세포는 중추신경계 침투 및 향상된 식세포 작용을 통해 생쥐의 알츠하이머병 진행을 완화합니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 20.4</span>
+                        <span class="badge journal-badge">Cell stem cell</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Katie A Matatall, Trisha K Wathan, Minh Nguyen et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43044592/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://www.sciencedirect.com/science/article/pii/S1934590926004364/pdf" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>초록이 제공되지 않았습니다.</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">8. Genome-wide CRISPR screen reveals that Wnt signaling regulates lipid accumulation in APOE4 oligodendrocytes.</h3>
+                        <div class="korean-title">→ 게놈 전체에 걸친 CRISPR 스크리닝을 통해 Wnt 신호전달이 APOE4 희소돌기세포의 지질 축적을 조절한다는 사실이 밝혀졌습니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 20.4</span>
+                        <span class="badge journal-badge">Cell stem cell</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Leyla Anne Akay, Anna Bright, Daiyun Dong et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/42880287/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1101/2025.10.16.682845" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>APOE4는 후기 발병 알츠하이머병의 가장 강력한 유전적 위험 인자이지만, APOE 변이와 질병 위험을 연결하는 세포 메커니즘은 아직 불분명합니다. 우리는 이전에 APOE4 발현이 희소돌기세포에서 지질 방울 축적을 유발하여 수초화를 감소시킨다는 사실을 발견했지만, 그 기저 메커니즘은 알려지지 않았습니다. 이러한 연구 결과들을 종합하여 Wnt/GSK3B 신호전달 경로가 APOE4에 의해 유발되는 희소돌기세포 지질 대사 및 수초화 장애와 연결되는 기전적 틀을 제시하며, GSK3B가 APOE4 관련 알츠하이머병의 잠재적 치료 표적이 될 수 있음을 시사합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">9. An aging-sensitive secreted phospholipase confers neuroprotection and cognitive resilience.</h3>
+                        <div class="korean-title">→ 노화에 민감한 분비형 포스포리파아제는 신경 보호 및 인지 회복력을 부여합니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 20.0</span>
+                        <span class="badge journal-badge">Nature neuroscience</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Cinzia Vicidomini, Travis D Goode, Ruilin Yu et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/42881225/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13823547/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>인지 예비력 이론은 노화 과정에서 발생하는 보상 메커니즘이 인지 기능 저하를 늦추고 알츠하이머병 발병 위험을 낮춘다고 주장합니다. 본 연구 결과는 PLA2G2F가 노화 관련 인지 기능 저하에 대응하여 지질 항상성을 유지하는 보상적 신경 보호 신호임을 시사합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">10. Revisiting NSAIDs for early Alzheimer's disease therapeutic intervention.</h3>
+                        <div class="korean-title">→ 초기 알츠하이머병 치료를 위한 비스테로이드성 항염증제(NSAIDs)의 재조명.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 19.9</span>
+                        <span class="badge journal-badge">Trends in pharmacological sciences</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Marco Sisignano, Gerd Geisslinger (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43119857/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.tips.2026.11.006" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>비스테로이드성 항염증제(NSAID)는 알츠하이머병 예방 및 진행에 있어 일관되지 않은 효과를 보여왔습니다. 최근 신경교세포 매개 신경염증에 대한 이해, 바이오마커 기반 진단 및 질병 단계 분류의 발전은 위험군을 조기에 식별하고 NSAID의 효능, 최적 용량 및 치료 시기를 결정하기 위한 표적 임상 시험을 촉진할 수 있습니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">11. 18F-Florquinitau PET for imaging tau pathology in Alzheimer's disease.</h3>
+                        <div class="korean-title">→ 알츠하이머병에서 타우 병리를 영상화하기 위한 18F-플로르퀴니타우 PET.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 19.9</span>
+                        <span class="badge journal-badge">Trends in pharmacological sciences</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Taoqian Zhao, Allan I Levey, Steven H Liang (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43009422/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.tips.2026.10.001" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>초록이 제공되지 않았습니다.</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">12. Sequential digital cognitive screening and plasma biomarkers for detection of Alzheimer's disease.</h3>
+                        <div class="korean-title">→ 알츠하이머병 진단을 위한 순차적 디지털 인지 검사 및 혈장 바이오마커 분석.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 19.4</span>
+                        <span class="badge journal-badge">Nature aging</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Casey R Vanderlip, Craig E L Stark (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43104120/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://www.nature.com/articles/s43587-026-01290-0.pdf" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>디지털 인지 평가와 혈장 바이오마커는 확장 가능한 알츠하이머병 평가를 위한 실질적인 방안을 제시하지만, 그 임상적 가치는 활용 방식에 달려 있습니다. 본 연구 결과는 전문 인력의 부담을 줄이고 알츠하이머병 평가에 대한 접근성을 높일 수 있는 단계적 워크플로우를 뒷받침합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">13. Engineering human brain microphysiological systems for alzheimer's disease (AD) and chronic traumatic encephalopathy (CTE) modeling and drug testing: translational promise, limitations, and future directions.</h3>
+                        <div class="korean-title">→ 알츠하이머병(AD) 및 만성 외상성 뇌병증(CTE) 모델링 및 약물 테스트를 위한 인간 뇌 미세생리 시스템 설계: 임상 적용 가능성, 한계 및 향후 방향.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 17.6</span>
+                        <span class="badge journal-badge">Advanced drug delivery reviews</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Yeoheung Yun, Satarupa Jena, Hailey Egido-Betancourt et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/42950990/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.addr.2026.115982" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>본 리뷰에서는 인간 뇌 미세생리 시스템(HBMPS)이 질병 재현에 있어 새롭게 부상하는 역할과 알츠하이머병(AD) 및 만성 외상성 뇌병증(CTE)에 대한 임상 적용 가능성 및 한계를 평가합니다. 각 활용 사례에 대해, 연구 진행, 재설계 또는 중단/진행 결정을 뒷받침하는 데 필요한 정량적 수송, 노출-반응, 약동학, 안전성 및 재현성 관련 근거를 제시합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">14. Attention-Deficit/Hyperactivity Disorder and Late-Life Cognitive Impairment.</h3>
+                        <div class="korean-title">→ 주의력 결핍 과잉 행동 장애와 노년기 인지 장애.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 17.1</span>
+                        <span class="badge journal-badge">JAMA psychiatry</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Guilherme Bauer-Negrini, Douglas Teixeira Leffa, Pamela C L Ferreira et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/42842281/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13831318/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>주의력결핍 과잉행동장애(ADHD)는 전 세계적으로 수천만에서 수억 명의 성인에게 영향을 미치며, 초기 연구 결과에 따르면 ADHD는 경도인지장애(MCI) 및 치매 위험 증가와 관련이 있을 수 있습니다. 그러나 진단 확정의 정확성과 잔존 교란 변수에 대한 우려가 여전히 남아 있습니다. 인지 장애가 발생한 ADHD 환자 중, ADHD 진단은 더 나쁜 건강 결과 및 더 높은 의료 서비스 이용률과 관련이 있는 것으로 나타났으며, 이는 해당 인구 집단에 대한 맞춤형 모니터링과 통합 치료의 필요성을 뒷받침합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">📚 그 밖의 논문 (IF 10 이상)</h2>
+        <ol style="padding-left: 22px; margin: 0;"><li style="margin: 0 0 10px; line-height: 1.5;">Cardiovascular Health, Genetics, and Risk of Dementia in Diabetes.<br><span style="color: #666; font-size: 13px;">Diabetes care · IF 16.6 · <a href="https://pubmed.ncbi.nlm.nih.gov/43063341/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.2337/dci26-0111" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">The NADHX epimerase NAXE governs PARP1-DNA retention to maintain poly(ADP-ribosyl)ation homeostasis.<br><span style="color: #666; font-size: 13px;">Molecular cell · IF 16.6 · <a href="https://pubmed.ncbi.nlm.nih.gov/43038995/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.molcel.2026.10.033" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">The Joint Effects of Life&#x27;s Essential 8 and Genetics on Mild Cognitive Impairment and Dementia Risk in People With Diabetes: Findings From the UK Biobank and All of Us.<br><span style="color: #666; font-size: 13px;">Diabetes care · IF 16.6 · <a href="https://pubmed.ncbi.nlm.nih.gov/42658064/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13741372/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Lower all-cause and disease-specific mortality but higher late-life neurodegenerative disease mortality in former first-class male rugby players: a nationwide retrospective cohort study from New Zealand.<br><span style="color: #666; font-size: 13px;">British journal of sports medicine · IF 16.2 · <a href="https://pubmed.ncbi.nlm.nih.gov/43132611/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1136/bjsports-2026-112000" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Effects of a 24-week resistance exercise programme on brain amyloid and Alzheimer&#x27;s disease blood-based biomarkers: the AGUEDA randomised controlled trial.<br><span style="color: #666; font-size: 13px;">British journal of sports medicine · IF 16.2 · <a href="https://pubmed.ncbi.nlm.nih.gov/43103786/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://www.medrxiv.org/content/medrxiv/early/2026/03/03/2026.03.02.26347392.full.pdf" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">TDP43 dysfunction and mitochondrial ATAD3A loss form a neurodegenerative feedback loop in amyotrophic lateral sclerosis.<br><span style="color: #666; font-size: 13px;">Neuron · IF 15 · <a href="https://pubmed.ncbi.nlm.nih.gov/43126131/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.neuron.2026.11.002" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Why are ketones therapeutically beneficial in brain disorders? Insights from their important physiological role in normal brain development.<br><span style="color: #666; font-size: 13px;">Progress in lipid research · IF 14.9 · <a href="https://pubmed.ncbi.nlm.nih.gov/43110174/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.plipres.2026.101402" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Sodium channel blockers are associated with reduced dementia risk in late-onset unexplained epilepsy.<br><span style="color: #666; font-size: 13px;">Science translational medicine · IF 14.6 · <a href="https://pubmed.ncbi.nlm.nih.gov/43124246/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1126/scitranslmed.aeh1371" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Microglial CD74 Modulates Ferroptosis-Associated Vulnerability in Alzheimer&#x27;s Disease Models.<br><span style="color: #666; font-size: 13px;">Advanced science (Weinheim, Baden-Wurttemberg, Germany) · IF 14.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/43113587/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13820057/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">14-3-3γ Protects Against Postoperative Cognitive Dysfunction by Regulating Tau Thr205 Phosphorylation and Synaptic Integrity.<br><span style="color: #666; font-size: 13px;">Advanced science (Weinheim, Baden-Wurttemberg, Germany) · IF 14.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/42801691/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13616388/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">PLXDC2 siRNA-Mediated Intervention Attenuates Microglial Senescence Through cGAS-STING Signaling.<br><span style="color: #666; font-size: 13px;">Advanced science (Weinheim, Baden-Wurttemberg, Germany) · IF 14.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/42801545/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13616238/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Temporal Trajectories of the Tau Aggregate Interactome Reveal Stage-Specific Vulnerabilities in Alzheimer&#x27;s Disease.<br><span style="color: #666; font-size: 13px;">Advanced science (Weinheim, Baden-Wurttemberg, Germany) · IF 14.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/42750204/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13583081/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Spliceopathies: from molecular mechanisms to precision therapeutics.<br><span style="color: #666; font-size: 13px;">Trends in molecular medicine · IF 13.8 · <a href="https://pubmed.ncbi.nlm.nih.gov/43119866/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.molmed.2026.11.002" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Clone-censor weighting and dementia risk after statin initiation in diabetes: when the analytic population is no longer the observed population-authors&#x27; reply.<br><span style="color: #666; font-size: 13px;">The Lancet regional health. Europe · IF 13 · <a href="https://pubmed.ncbi.nlm.nih.gov/43061394/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13782931/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Corrigendum to &quot;Nano-honokiol ameliorates the cognitive deficits in TgCRND8 mice of Alzheimer&#x27;s disease via inhibiting neuropathology and modulating gut microbiota&quot; [J. Adv. Res. 35 (2021) 231-243].<br><span style="color: #666; font-size: 13px;">Journal of advanced research · IF 13 · <a href="https://pubmed.ncbi.nlm.nih.gov/42833976/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://www.sciencedirect.com/science/article/pii/S2090123226007526/pdf" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Restoring mitochondrial lipid homeostasis with arachidonic acid supplementation to alleviate cognitive impairment in schizophrenia patients.<br><span style="color: #666; font-size: 13px;">Journal of advanced research · IF 13 · <a href="https://pubmed.ncbi.nlm.nih.gov/41875945/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.jare.2026.03.047" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Modulating GRP75 to restore calcium homeostasis: a novel neuroprotective strategy of CRSE6# in Parkinson&#x27;s disease models.<br><span style="color: #666; font-size: 13px;">Journal of advanced research · IF 13 · <a href="https://pubmed.ncbi.nlm.nih.gov/41862054/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.jare.2026.03.034" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Indoor aerosols induced blood-brain barrier leakiness and β-amyloid1-42 aggregation.<br><span style="color: #666; font-size: 13px;">Journal of advanced research · IF 13 · <a href="https://pubmed.ncbi.nlm.nih.gov/41812704/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.jare.2026.03.015" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Microglia Dld-K127 lactylation promotes Parkinson&#x27;s disease via regulating the metabolism of lactate-pyruvate transformation.<br><span style="color: #666; font-size: 13px;">Journal of advanced research · IF 13 · <a href="https://pubmed.ncbi.nlm.nih.gov/41812703/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.jare.2026.03.016" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">A decade of human midbrain-like organoids: advances, discoveries, and future directions in Parkinson&#x27;s disease modeling and therapy.<br><span style="color: #666; font-size: 13px;">Experimental &amp; molecular medicine · IF 12.9 · <a href="https://pubmed.ncbi.nlm.nih.gov/43126934/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1038/s12276-026-01902-0" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Sequential targeting nanochaperone disrupts positive feedback loop of mitochondrial dysfunction for Alzheimer&#x27;s disease therapy.<br><span style="color: #666; font-size: 13px;">Biomaterials · IF 12.9 · <a href="https://pubmed.ncbi.nlm.nih.gov/42364498/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.biomaterials.2026.124408" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Nanozyme-augmented clinical drug strategy for dopaminergic restoration and oxidative stress mitigation to rescue motor and cognitive deficits in Parkinson&#x27;s disease.<br><span style="color: #666; font-size: 13px;">Biomaterials · IF 12.9 · <a href="https://pubmed.ncbi.nlm.nih.gov/42330585/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.biomaterials.2026.124391" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Nasal microenvironment self-responsive herbal hydrogel alleviates Parkinsonian pathology via the inhibition of α-synuclein liquid-liquid phase separation.<br><span style="color: #666; font-size: 13px;">Biomaterials · IF 12.9 · <a href="https://pubmed.ncbi.nlm.nih.gov/42247926/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.biomaterials.2026.124350" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Intermittent fasting as a therapeutic strategy for cognitive impairment: From molecular mechanisms to clinical applications.<br><span style="color: #666; font-size: 13px;">Pharmacology &amp; therapeutics · IF 12.5 · <a href="https://pubmed.ncbi.nlm.nih.gov/43126217/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.pharmthera.2026.109158" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">CXCL14 orchestrates astrocyte-microglia cross-talk to promote amyloid plaque clearance in Alzheimer&#x27;s disease.<br><span style="color: #666; font-size: 13px;">Science advances · IF 12.5 · <a href="https://pubmed.ncbi.nlm.nih.gov/43124189/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13826996/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Spaceflight reshapes Alzheimer&#x27;s disease-associated molecular programs in human brain organoids.<br><span style="color: #666; font-size: 13px;">Science advances · IF 12.5 · <a href="https://pubmed.ncbi.nlm.nih.gov/43084677/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13801639/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Mitochondrial dysfunction in Alzheimer&#x27;s disease: mechanisms, pathogenic interplay, and therapeutic opportunities.<br><span style="color: #666; font-size: 13px;">Pharmacology &amp; therapeutics · IF 12.5 · <a href="https://pubmed.ncbi.nlm.nih.gov/42869138/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.pharmthera.2026.109130" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Apolipoprotein E in spinal cord injury: mechanisms of lipid dysregulation, neuroinflammation, and opportunities for repair.<br><span style="color: #666; font-size: 13px;">Pharmacology &amp; therapeutics · IF 12.5 · <a href="https://pubmed.ncbi.nlm.nih.gov/42716189/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://www.sciencedirect.com/science/article/pii/S016372582600149X/pdf" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Sleep-physical activity coupling: a methodological framework to optimize neuroplasticity and cognitive resilience in older adults.<br><span style="color: #666; font-size: 13px;">Ageing research reviews · IF 12.4 · <a href="https://pubmed.ncbi.nlm.nih.gov/43103636/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.arr.2026.103460" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Nano-Enabled Strategic Linchpin Disables Dopamine Oxidation and Modulates Amyloid-Beta Oligomer-Induced Cell Death via Mitophagy Regulation.<br><span style="color: #666; font-size: 13px;">Small (Weinheim an der Bergstrasse, Germany) · IF 12.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/43113395/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1002/smll.76820" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">miR-124 delivery to the hippocampus reduces excitability, enhances neurogenesis, and affects microglia in a model of Alzheimer&#x27;s disease.<br><span style="color: #666; font-size: 13px;">Molecular therapy : the journal of the American Society of Gene Therapy · IF 12 · <a href="https://pubmed.ncbi.nlm.nih.gov/42864910/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.ymthe.2026.10.001" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Clinical and biochemical correction of a patient with neurodegenerative mucopolysaccharidosis IIIA using hematopoietic stem cell gene therapy.<br><span style="color: #666; font-size: 13px;">Molecular therapy : the journal of the American Society of Gene Therapy · IF 12 · <a href="https://pubmed.ncbi.nlm.nih.gov/42798182/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.ymthe.2026.09.032" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Catestatin peptide ameliorates tauopathy and amyloidogenesis via adrenergic inhibition.<br><span style="color: #666; font-size: 13px;">Molecular therapy : the journal of the American Society of Gene Therapy · IF 12 · <a href="https://pubmed.ncbi.nlm.nih.gov/42768750/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.ymthe.2026.09.022" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Real-world characterization of amyloid-related imaging abnormalities in lecanemab treatment.<br><span style="color: #666; font-size: 13px;">Brain : a journal of neurology · IF 11.7 · <a href="https://pubmed.ncbi.nlm.nih.gov/43123214/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1093/brain/awag267" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Reconceiving infantile spinal muscular atrophy: a disease of neurodevelopment and neurodegeneration.<br><span style="color: #666; font-size: 13px;">Brain : a journal of neurology · IF 11.7 · <a href="https://pubmed.ncbi.nlm.nih.gov/43121208/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://academic.oup.com/brain/advance-article-pdf/doi/10.1093/brain/awag422/74351914/awag422.pdf" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">The physiological effects of APOE genotype in healthy young/middle-aged individuals.<br><span style="color: #666; font-size: 13px;">Biological reviews of the Cambridge Philosophical Society · IF 11.7 · <a href="https://pubmed.ncbi.nlm.nih.gov/42216420/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13256119/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Methylxanthine-Based Multitarget-Directed Ligands for Alzheimer&#x27;s Disease: Pharmacophore Engineering, Structure-Activity Relationships and Computational Insights.<br><span style="color: #666; font-size: 13px;">Medicinal research reviews · IF 11.6 · <a href="https://pubmed.ncbi.nlm.nih.gov/43127945/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1002/med.70137" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Angiopep-2-guided brain delivery of paclitaxel mitigates Alzheimer&#x27;s-related pathology and cognitive decline in 3xTg-AD mice.<br><span style="color: #666; font-size: 13px;">Journal of controlled release : official journal of the Controlled Release Society · IF 11.5 · <a href="https://pubmed.ncbi.nlm.nih.gov/43115059/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.jconrel.2026.115592" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Microglia-specific ablation of Apoe induces Apoc1 expression and reduces synaptic amyloid load in a mouse model of Alzheimer&#x27;s disease.<br><span style="color: #666; font-size: 13px;">Alzheimer&#x27;s &amp; dementia : the journal of the Alzheimer&#x27;s Association · IF 11.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/43132746/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1002/alz.72035" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">White matter hyperintensities in Alzheimer&#x27;s disease: Vascular dysfunction and inflammation contributions beyond cardiovascular risk factors.<br><span style="color: #666; font-size: 13px;">Alzheimer&#x27;s &amp; dementia : the journal of the Alzheimer&#x27;s Association · IF 11.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/43132743/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1002/alz.72042" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Impact of cerebrovascular pathology in the diagnostic accuracy of CSF and plasma p-tau217.<br><span style="color: #666; font-size: 13px;">Alzheimer&#x27;s &amp; dementia : the journal of the Alzheimer&#x27;s Association · IF 11.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/43132741/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1002/alz.72052" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Incidence and correlates of mild cognitive impairment, Alzheimer&#x27;s disease, and related dementias among post-9/11 veterans: Findings from the Millennium Cohort Study.<br><span style="color: #666; font-size: 13px;">Alzheimer&#x27;s &amp; dementia : the journal of the Alzheimer&#x27;s Association · IF 11.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/43132740/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1002/alz.72047" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Tau burden across the Alzheimer&#x27;s disease continuum in Down syndrome assessed with the second-generation tau PET tracer [18F]PI-2620.<br><span style="color: #666; font-size: 13px;">Alzheimer&#x27;s &amp; dementia : the journal of the Alzheimer&#x27;s Association · IF 11.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/43132739/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1002/alz.72046" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Correction to &quot;Considerations for widespread implementation of blood-based biomarkers of Alzheimer&#x27;s disease&quot;.<br><span style="color: #666; font-size: 13px;">Alzheimer&#x27;s &amp; dementia : the journal of the Alzheimer&#x27;s Association · IF 11.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/43132738/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1002/alz.72055" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Research priorities for the neuromodulatory subcortical systems (NSS) at the intersection of sleep-wake regulation and early Alzheimer&#x27;s disease pathophysiology.<br><span style="color: #666; font-size: 13px;">Alzheimer&#x27;s &amp; dementia : the journal of the Alzheimer&#x27;s Association · IF 11.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/43132736/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1002/alz.72034" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Correction to &quot;Recommendations for clinical implementation of blood-based biomarkers for Alzheimer&#x27;s disease&quot;.<br><span style="color: #666; font-size: 13px;">Alzheimer&#x27;s &amp; dementia : the journal of the Alzheimer&#x27;s Association · IF 11.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/43132731/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1002/alz.72054" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">A precision acetate-producing probiotic alters brain metabolism, reduces neuroinflammation, and modifies brain gene expression in pre-symptomatic APOE4 mice.<br><span style="color: #666; font-size: 13px;">Gut microbes · IF 11 · <a href="https://pubmed.ncbi.nlm.nih.gov/43106157/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13818737/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Type 2 diabetes, blood-based Alzheimer&#x27;s disease biomarkers, and dementia risk: a population-based study.<br><span style="color: #666; font-size: 13px;">EBioMedicine · IF 10.8 · <a href="https://pubmed.ncbi.nlm.nih.gov/43118713/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.ebiom.2026.106587" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Lipocalin-2 in Metabolic Dysfunction and Cognitive Impairment: Mechanistic Evidence and Therapeutic Perspectives.<br><span style="color: #666; font-size: 13px;">Pharmacological research · IF 10.5 · <a href="https://pubmed.ncbi.nlm.nih.gov/43126233/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.phrs.2026.109800" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Rational design of halogen-substituted near-infrared fluorescent probes for butyrylcholinesterase: from drug screening to imaging and therapeutic evaluation in Alzheimer&#x27;s disease.<br><span style="color: #666; font-size: 13px;">Biosensors &amp; bioelectronics · IF 10.5 · <a href="https://pubmed.ncbi.nlm.nih.gov/42632212/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.bios.2026.119140" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">A bioelectronic interface for continuous neuroinflammation monitoring and neuromodulation in Parkinson&#x27;s disease model.<br><span style="color: #666; font-size: 13px;">Biosensors &amp; bioelectronics · IF 10.5 · <a href="https://pubmed.ncbi.nlm.nih.gov/42628256/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.bios.2026.119137" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">A self-powered photoelectrochemical sensor with ultra-low background based on ZnIn2S4@CdS photoanode and Bi2WO6 photocathode for BACE1 detection.<br><span style="color: #666; font-size: 13px;">Biosensors &amp; bioelectronics · IF 10.5 · <a href="https://pubmed.ncbi.nlm.nih.gov/42607409/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.2139/ssrn.6876383" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Prediabetic state is associated with retinal neurodegeneration: new evidence for an emerging concept.<br><span style="color: #666; font-size: 13px;">Diabetologia · IF 10.2 · <a href="https://pubmed.ncbi.nlm.nih.gov/43111561/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://link.springer.com/content/pdf/10.1007/s00125-026-06917-w.pdf" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Chaperone-mediated autophagy targets Miro-1 for degradation to promote mitophagy and inhibit α-synuclein induced ferroptosis.<br><span style="color: #666; font-size: 13px;">Materials today. Bio · IF 10.2 · <a href="https://pubmed.ncbi.nlm.nih.gov/43068107/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13788682/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Brain-penetrating and lesion-triggered hydrogen sulfide nanocarrier for multiple pathogenic interventions in Parkinson&#x27;s disease therapy.<br><span style="color: #666; font-size: 13px;">Materials today. Bio · IF 10.2 · <a href="https://pubmed.ncbi.nlm.nih.gov/43034870/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13769527/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Developing precision nanoparticle-based drug delivery systems for Alzheimer&#x27;s disease therapy.<br><span style="color: #666; font-size: 13px;">Materials today. Bio · IF 10.2 · <a href="https://pubmed.ncbi.nlm.nih.gov/43022806/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13756178/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Neuroimaging of indoleamine 2,3-dioxygenase 1 (Ido1) in Alzheimer&#x27;s disease: Development of a novel 18F-labeled PET tracer.<br><span style="color: #666; font-size: 13px;">Materials today. Bio · IF 10.2 · <a href="https://pubmed.ncbi.nlm.nih.gov/42781015/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13598165/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Type 2 diabetes-associated cognitive impairment: epidemiology, risk factors, pathophysiology, clinical features, diagnosis, and management.<br><span style="color: #666; font-size: 13px;">Molecular biomedicine · IF 10.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/43130924/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1186/s43556-026-00689-w" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">A marine-derived neuroprotective butylparaben analog attenuates excitotoxic and Alzheimer&#x27;s disease-associated pathology.<br><span style="color: #666; font-size: 13px;">Molecular biomedicine · IF 10.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/43108244/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13817067/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Novel markers of cognitive impairment and resilience using digital and plasma biomarkers across neurodegeneraxtive diseases.<br><span style="color: #666; font-size: 13px;">Molecular psychiatry · IF 10.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/43108180/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://www.nature.com/articles/s41380-026-03958-w.pdf" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Extracellular vesicles facilitate proteolytic fragmentation and maturation of tau fibrils in alzheimer&#x27;s disease.<br><span style="color: #666; font-size: 13px;">Molecular psychiatry · IF 10.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/43104008/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://www.nature.com/articles/s41380-026-03967-9.pdf" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">High prevalence of tau pathologies in late-onset psychosis: A PET study.<br><span style="color: #666; font-size: 13px;">Molecular psychiatry · IF 10.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/42547799/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13736494/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Associations of general and specific psychopathology factors by age 35 with dementia after age 50: a Swedish population-based sibling comparison study.<br><span style="color: #666; font-size: 13px;">Molecular psychiatry · IF 10.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/42498782/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13736510/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">MAPT-derived circTau6 induces tau pathogenesis and neurodegeneration by encoding Tau variants.<br><span style="color: #666; font-size: 13px;">Molecular psychiatry · IF 10.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/42477443/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1038/s41380-026-03764-4" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Tau pathology and depression interact to accelerate driving decline in cognitively normal older adults.<br><span style="color: #666; font-size: 13px;">Molecular psychiatry · IF 10.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/42471447/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1038/s41380-026-03761-7" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">PIAS1-mediated GSK3β SUMOylation exacerbates tauopathy and cognitive deficits in Alzheimer&#x27;s disease models.<br><span style="color: #666; font-size: 13px;">Molecular psychiatry · IF 10.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/42443390/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1038/s41380-026-03740-y" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">The choroid plexus, cognitive decline, and incident dementia: insights from the UK Biobank.<br><span style="color: #666; font-size: 13px;">Molecular psychiatry · IF 10.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/42426212/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13736634/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Shared genetic architecture of schizophrenia and Alzheimer&#x27;s disease and related dementias implicates 16p11.2 and lifespan brain vulnerability.<br><span style="color: #666; font-size: 13px;">Molecular psychiatry · IF 10.1 · <a href="https://pubmed.ncbi.nlm.nih.gov/42387103/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1038/s41380-026-03735-9" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Multidomain cognitive training for brain and cardiovascular health in hypertension with mild cognitive impairment (DELIGHT): a multicentre, double-blind, randomised, active-controlled, clinical trial.<br><span style="color: #666; font-size: 13px;">EClinicalMedicine · IF 10 · <a href="https://pubmed.ncbi.nlm.nih.gov/43105492/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13813950/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li></ol>
+    </section>
+
+    <div class="footer">
+        <p>
+            <strong>RECODE WEEKLY</strong><br>
+            분당서울대학교병원 치매극복연구센터 주간 논문 리뷰<br>
+            Research Center for Overcoming Dementia, Seoul National University Bundang Hospital<br>
+            <br>
+            📧 문의: recode@snubh.org | 🌐 https://recode.snubh.org<br>
+            <br>
+            <em>이 뉴스레터는 매주 금요일 발행됩니다.</em>
+        </p>
+    </div>
+    <script type="application/json" id="recode-meta">{"date": "2026.12.04", "total": 89, "editor_note": "이번 호에서는 치매 위험 요인에 기반한 예방 전략의 재고찰과 질환의 이질성을 규명하려는 시도가 두드러집니다. The Lancet Neurology와 Nature Reviews Neurology는 위험도의 연속성을 고려한 치매 예방과 진료실에서의 위험 감소, 그리고 위험 요인과 실제 중재 사이의 격차 해소를 주요하게 짚었습니다. 아울러 Nature Reviews Neurology는 비기억 증상이 두드러지는 비정형 알츠하이머병의 이질성을 다축 프레임워크로 정의하였으며, Advanced Materials는 자유롭게 움직이는 모델에서 산화 스트레스를 고감도로 추적하는 잔광 영상 기술을 소개했습니다. 위험 평가부터 임상적 다양성과 첨단 영상 모니터링에 이르는 이번 최신 지견들이 연구와 진료 현장에 유의미한 통찰을 제공하기를 기대합니다.", "editor_source": "gemini-3.8-flash", "highlights": [{"title": "Bridging the gap between dementia risk factors and interventions.", "title_ko": "치매 위험 요인과 치료법 사이의 격차를 해소합니다.", "journal": "The Lancet. Neurology", "if": 45.5, "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43051175/", "fulltext": "https://doi.org/10.1016/S1474-4422(26)00400-X", "is_oa": false}, {"title": "Bridging the gap between dementia risk factors and interventions.", "title_ko": "치매 위험 요인과 치료법 사이의 격차를 해소합니다.", "journal": "The Lancet. Neurology", "if": 45.5, "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43051174/", "fulltext": "https://doi.org/10.1016/S1474-4422(26)00403-5", "is_oa": false}, {"title": "Rethinking recruitment to clinical trials in Alzheimer's disease.", "title_ko": "알츠하이머병 임상시험 참여자 모집 방식 재고.", "journal": "The Lancet. Neurology", "if": 45.5, "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43051169/", "fulltext": "https://doi.org/10.1016/S1474-4422(26)00406-0", "is_oa": false}]}</script>
+</body>
+</html>
