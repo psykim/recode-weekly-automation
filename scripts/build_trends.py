@@ -129,6 +129,29 @@ def parse_report(markup):
     return {"note": note, "sections": sections}
 
 
+# 표지 '주요 논문' 에서 뺄 곁글 — 정정·서신 답변·철회 공지(2026-12-14). 같은 제목(같은 글의 서신 여러 편)도 한 번만.
+SIDE_RE = re.compile(r"^(re:|in reply\b|authors?'?s? reply\b|reply\b|response to\b|author correction|publisher correction|"
+                     r"correction\b|corrigendum|erratum|retraction|retracted|expression of concern)|[-\u2013\u2014 ]reply\.?$", re.I)
+
+
+def top_titles(sections, n=3):
+    """호 표지에 보일 주요 논문 n편 — 섹션 순서(IF 높은 순)대로, 곁글과 겹치는 제목을 건너뛴다."""
+    out, seen = [], set()
+    for s in sections:
+        for p in s["papers"]:
+            if SIDE_RE.search((p.get("title") or "").strip()):
+                continue
+            t = p.get("title_ko") or p.get("title") or ""
+            k = re.sub(r"[\W_]+", "", t.lower())
+            if not k or k in seen:
+                continue
+            seen.add(k)
+            out.append(t)
+            if len(out) == n:
+                return out
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reports", required=True, help="주보 저장소의 reports/ 폴더")
@@ -178,7 +201,7 @@ def main():
         seen.add(d["date"])
         issues.append({"stamp": d["stamp"], "date": d["date"], "title": d["title"], "note": d["note"],
                        "total": sum(len(s["papers"]) for s in d["sections"]),
-                       "top": [p2["title_ko"] or p2["title"] for s in d["sections"] for p2 in s["papers"][:3]][:3]})
+                       "top": top_titles(d["sections"])})
     (out / "index.json").write_text(json.dumps(
         {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "issues": issues},
         ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

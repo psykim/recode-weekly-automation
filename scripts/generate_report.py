@@ -6,6 +6,7 @@ RECODE WEEKLY 보고서 생성 스크립트
 
 import os
 import re
+from pathlib import Path
 from html import escape
 import json
 import requests
@@ -84,6 +85,31 @@ class RecodeWeeklyGenerator:
     MIN_IF = 10.0
     DETAILED = 20          # IF 상위 20편만 번역·요약, 나머지는 목록
 
+    # 정정·오류 정정 공지 — 연구 내용이 없어 싣지 않는다(2026-12-14)
+    CORRECTION = re.compile(r"^(author correction|publisher correction|correction\b|corrigendum|erratum)", re.I)
+    # 서신·답변·논평·철회 공지 — 싣되 에디터 노트·하이라이트(메일 머리·홈페이지 표지)에는 쓰지 않는다
+    SIDE_TITLE = re.compile(r"^(re:|in reply\b|authors?'?s? reply\b|reply\b|response to\b|retraction|retracted|"
+                            r"expression of concern)|[-\u2013\u2014 ]reply\.?$", re.I)
+    SIDE_TYPES = {"Letter", "Comment", "Retraction of Publication", "Retraction Notice", "Expression of Concern"}
+
+    def _is_side(self, p: Dict) -> bool:
+        return bool(self.SIDE_TITLE.search(p.get("title", "").strip())) or bool(self.SIDE_TYPES & set(p.get("pub_types") or []))
+
+    def _reported_pmids(self) -> set:
+        """지난 호에 이미 실린 PMID — 같은 논문이 다음 주에 다시 실리지 않게(2026-12-14).
+
+        PubMed 검색이 발행일[PDAT] 7일 창이라 온라인 선공개 뒤 인쇄본 날짜에 같은 논문이 또 걸린다
+        (2026-10~12 에 76편이 두 번 실렸다). 저장소의 지난 보고서 HTML 전부에서 PubMed 링크를 모은다.
+        오늘 날짜로 이미 만든 보고서(같은 날 다시 돌린 경우)는 빼야 이번 호가 통째로 사라지지 않는다.
+        """
+        today = self.current_date.strftime("%Y%m%d")
+        found = set()
+        for f in Path(__file__).resolve().parent.parent.glob("reports/recode_weekly_*.html"):
+            if f.stem.replace("recode_weekly_", "").startswith(today):
+                continue
+            found.update(re.findall(r"pubmed\.ncbi\.nlm\.nih\.gov/(\d+)", f.read_text(encoding="utf-8", errors="ignore")))
+        return found
+
     def _is_relevant(self, title: str, keywords: List[str], mesh: List[str]) -> bool:
         return any(self.RELEVANT.search(t) for t in [title, *keywords, *mesh])
 
@@ -116,7 +142,9 @@ class RecodeWeeklyGenerator:
             return []
 
         candidates = []
-        n_irrelevant = n_low_if = 0
+        n_irrelevant = n_low_if = n_repeat = n_correction = 0
+        reported = self._reported_pmids()
+        print(f"지난 호에 실린 PMID {len(reported)}개 — 다시 싣지 않음")
         for i in range(0, len(id_list), 200):
             r = requests.post(base_url + "efetch.fcgi", timeout=120,
                               data=dict(db="pubmed", id=",".join(id_list[i:i + 200]), retmode="xml"))
@@ -136,6 +164,14 @@ class RecodeWeeklyGenerator:
                     pmc_release = "-".join(f"{int(text(rel.find(k)) or 1):02d}" for k in ('Year', 'Month', 'Day')) if rel is not None else None
                     issns = [text(x) for x in article.findall('.//Journal/ISSN')] + \
                             [text(x) for x in article.findall('.//MedlineJournalInfo/ISSNLinking')]
+                    pub_types = [text(x) for x in article.findall('.//PublicationTypeList/PublicationType')]
+
+                    if pmid and pmid in reported:
+                        n_repeat += 1
+                        continue
+                    if "Published Erratum" in pub_types or self.CORRECTION.search(title):
+                        n_correction += 1
+                        continue
 
                     if not self._is_relevant(title, keywords, mesh):
                         n_irrelevant += 1
@@ -164,12 +200,14 @@ class RecodeWeeklyGenerator:
                         "authors": authors_str, "date": year, "abstract": abstract_text,
                         "pubmed_url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/" if pmid else None,
                         "pmid": pmid, "doi": ids.get('doi'), "pmcid": ids.get('pmc'), "pmc_release": pmc_release,
+                        "pub_types": pub_types,
                     })
                 except Exception as e:
                     print(f"논문 파싱 오류: {e}")
             time.sleep(0.4)   # NCBI: 키 없이 초당 3회 이하
 
         candidates.sort(key=lambda p: p['impact_factor'], reverse=True)
+        print(f"지난 호와 겹침 {n_repeat}편 · 정정 공지 {n_correction}편 제외")
         print(f"관련 없음 {n_irrelevant}편 · IF {self.MIN_IF:g} 미만 {n_low_if}편 제외 → 게재 {len(candidates)}편 "
               f"(자세히 {min(len(candidates), self.DETAILED)} + 목록 {max(0, len(candidates) - self.DETAILED)})")
 
@@ -237,7 +275,7 @@ class RecodeWeeklyGenerator:
 
     def _editor_note(self, papers: List[Dict]) -> tuple:
         """이번 호 에디터 노트(잡지형 3–5문장) → (글, 출처). GEMINI_API_KEY 가 없거나 실패하면 틀 문장."""
-        top = [p for p in papers if p.get("detailed")][:8]
+        top = self._highlights(papers, 8)
         if not top:
             return "", "none"
         key = os.getenv("GEMINI_API_KEY")
@@ -280,11 +318,26 @@ class RecodeWeeklyGenerator:
         print("에디터 노트: 틀 문장 사용")
         return text, "template"
 
+    def _highlights(self, papers: List[Dict], n: int) -> List[Dict]:
+        """자세히 실린 논문 중 서신·답변·철회 공지를 빼고, 같은 제목(같은 글의 서신 여러 편)은 한 번만."""
+        out, seen = [], set()
+        for p in papers:
+            if not p.get("detailed") or self._is_side(p):
+                continue
+            k = re.sub(r"[\W_]+", "", (p.get("korean_title") or p["title"]).lower())
+            if k in seen:
+                continue
+            seen.add(k)
+            out.append(p)
+            if len(out) == n:
+                break
+        return out
+
     def _meta(self, papers: List[Dict], note: str, source: str) -> Dict:
         """메일(email_common.py)이 읽는 보고서 메타 — 보고서 HTML 의 <script id="recode-meta"> 에 들어간다"""
         hl = [{"title": p["title"], "title_ko": p.get("korean_title"), "journal": p["journal"],
                "if": p["impact_factor"], "pubmed": p.get("pubmed_url"), "fulltext": p.get("fulltext_url"),
-               "is_oa": p.get("is_oa", False)} for p in papers if p.get("detailed")][:3]
+               "is_oa": p.get("is_oa", False)} for p in self._highlights(papers, 3)]
         return {"date": self.report_date, "total": len(papers), "editor_note": note,
                 "editor_source": source, "highlights": hl}
 
