@@ -7,6 +7,10 @@
 
 무엇을 넣지 않나: `div.korean-abstract`(번역 초록) 전체. 이 스크립트는 그 칸을 읽지도 않는다.
 
+해설(2026-12-18): 보고서 메타(`recode-meta`)의 `editorial` {pmid: ed} 가 있으면 앞 두 섹션의 자세히 실린 논문에 `ed` 로,
+`editorial_meta` 는 호 파일의 `ed_meta` 로 옮긴다. 해설은 초록 번역이 아니라 editorial.py 가 새로 쓰고 검수한 카드다.
+이미 만든 호는 다시 파싱하지 않으므로, 지난 호의 해설은 backfill_editorial.py 가 호 파일에 직접 채운다.
+
 쓰는 곳: `--out` 에 `index.json`(호 목록 + 에디터 노트)과 호마다 `<stamp>.json`(서지)을 쓴다.
 홈페이지 블록 JS 가 이 둘만 읽는다. 보고서 HTML 자체는 공개 홈페이지에서 불러오지 않는다.
 
@@ -102,15 +106,64 @@ def parse_brief(item):
             "authors": "", "year": "", "pubmed": pubmed, "fulltext": fulltext, "oa": oa, "detailed": False}
 
 
+PMID_RE = re.compile(r"pubmed\.ncbi\.nlm\.nih\.gov/(\d+)")
+
+
+def public_editorial(eds, meta):
+    """주간 HTML·호 파일 공통 경계. 초안·사유 등 비공개 필드를 카드에 섞지 않는다."""
+    if not isinstance(meta, dict) or not meta:
+        return {}, {}
+    # JSON 디코더는 짝 없는 서로게이트도 허용한다. 실제 저장 형식으로 미리 확인한다.
+    json.dumps([eds, meta], ensure_ascii=False, allow_nan=False).encode("utf-8")
+    meta = {k: meta[k] for k in ("v", "status", "issue", "generated", "model", "checker", "counts", "held", "reason")
+            if k in meta}
+    if meta.get("status") != "ok":
+        return {}, meta
+    if not isinstance(eds, dict) or not eds:
+        raise ValueError("empty editorial")
+    fields = ("type", "headline", "summary", "comment")
+    held = 0
+    for ed in eds.values():
+        if not isinstance(ed, dict) or set(ed) != {"mode", *fields} or not all(isinstance(v, str) for v in ed.values()):
+            raise ValueError("invalid card")
+        mode = ed["mode"]
+        if mode in ("hold", "commentary", "no_abstract"):
+            if any(ed[f] for f in fields):
+                raise ValueError("unexpected card text")
+        elif mode not in ("research", "review", "perspective"):
+            raise ValueError("invalid mode")
+        held += mode == "hold"
+    if held < len(eds) and (not meta.get("model") or not meta.get("checker") or meta["checker"] == meta["model"]):
+        raise ValueError("missing independent checker")
+    meta["held"] = held
+    if "counts" in meta:
+        meta["counts"] = dict(meta["counts"], held=held)
+    return eds, meta
+
+
+def attach_editorial(sections, eds):
+    """앞 두 섹션의 '자세히' 논문에 해설 카드(ed)를 붙인다 — 보고서 메타의 editorial {pmid: ed} 에서 PMID 로 찾는다."""
+    n = 0
+    for s in sections[:2]:
+        for p in s["papers"]:
+            m = PMID_RE.search(p.get("pubmed") or "")
+            if p.get("detailed") and m and isinstance(eds.get(m.group(1)), dict):
+                p["ed"] = eds[m.group(1)]
+                n += 1
+    return n
+
+
 def parse_report(markup):
-    """보고서 HTML → {note, sections[]}. 번역 초록은 담지 않는다."""
+    """보고서 HTML → {note, sections[], ed_meta}. 번역 초록은 담지 않는다."""
     note = ""
+    meta = {}
     em = EMBED_RE.search(markup)
     if em:
         try:
-            note = (json.loads(em.group(1)) or {}).get("editor_note") or ""
+            meta = json.loads(em.group(1)) or {}
         except json.JSONDecodeError:
-            note = ""
+            meta = {}
+        note = meta.get("editor_note") or ""
     if not note:
         n = NOTE_RE.search(markup)
         note = text(n.group(1)) if n else ""
@@ -126,7 +179,13 @@ def parse_report(markup):
             papers = [p for p in papers if p["title"]]
         if papers:
             sections.append({"name": name, "papers": papers})
-    return {"note": note, "sections": sections}
+    try:
+        eds, ed_meta = public_editorial(meta.get("editorial"), meta.get("editorial_meta"))
+    except (ValueError, TypeError, RecursionError):
+        eds, ed_meta = {}, {"status": "failed", "held": 0, "counts": {"held": 0}, "checker": None}
+    if eds:
+        attach_editorial(sections, eds)
+    return {"note": note, "sections": sections, "ed_meta": ed_meta or None}
 
 
 # 표지 '주요 논문' 에서 뺄 곁글 — 정정·서신 답변·철회 공지(2026-12-14). 같은 제목(같은 글의 서신 여러 편)도 한 번만.
@@ -185,9 +244,10 @@ def main():
         if not any(s["papers"] for s in d["sections"]):
             empty.append(f.name)
             continue
-        target.write_text(json.dumps(
-            {"stamp": stamp, "date": date, "title": title, "note": d["note"], "sections": d["sections"]},
-            ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        issue = {"stamp": stamp, "date": date, "title": title, "note": d["note"], "sections": d["sections"]}
+        if d.get("ed_meta"):
+            issue["ed_meta"] = d["ed_meta"]   # 해설 생성 기록(모델·건수·보류) — 지난 호는 backfill_editorial.py 가 채운다
+        target.write_text(json.dumps(issue, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         made.append(stamp)
 
     # 색인은 늘 디스크에 있는 호 파일로 다시 만든다 — 같은 날 여러 번 만든 호는 마지막 것만(대시보드와 같은 규칙)

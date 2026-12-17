@@ -6,6 +6,8 @@ RECODE WEEKLY 보고서 생성 스크립트
 
 import os
 import re
+import subprocess
+import sys
 from pathlib import Path
 from html import escape
 import json
@@ -18,6 +20,15 @@ from dotenv import load_dotenv
 
 # 환경 변수 로드
 load_dotenv()
+
+
+def _response_text(value, key):
+    """서비스가 요청 키를 되돌려 보내거나 잘못된 문자를 주면 기존 대체 경로로 보낸다."""
+    if key and key in value:
+        raise ValueError("credential in response")
+    value.encode("utf-8")
+    return value
+
 
 class RecodeWeeklyGenerator:
     def __init__(self):
@@ -51,8 +62,8 @@ class RecodeWeeklyGenerator:
                 with open(if_file, 'r', encoding='utf-8') as f:
                     data = json.load(f)
                     return data.get('impact_factors', {})
-            except Exception as e:
-                print(f"Impact Factor 파일 로드 오류: {e}")
+            except Exception:
+                print("Impact Factor 파일 로드 오류")
         
         # 파일이 없거나 오류 발생 시 기본값 반환
         return {
@@ -135,8 +146,8 @@ class RecodeWeeklyGenerator:
                              params=dict(db="pubmed", term=query, retmax=10000, retmode="json"))
             r.raise_for_status()
             id_list = r.json().get('esearchresult', {}).get('idlist', [])
-        except Exception as e:
-            raise RuntimeError(f"PubMed 검색 실패: {e}")      # 예전처럼 가짜 예시 논문으로 보고서를 만들지 않는다
+        except Exception:
+            raise RuntimeError("PubMed 검색 실패") from None      # 예전처럼 가짜 예시 논문으로 보고서를 만들지 않는다
         print(f"검색된 논문 수: {len(id_list)}")
         if not id_list:
             return []
@@ -146,10 +157,14 @@ class RecodeWeeklyGenerator:
         reported = self._reported_pmids()
         print(f"지난 호에 실린 PMID {len(reported)}개 — 다시 싣지 않음")
         for i in range(0, len(id_list), 200):
-            r = requests.post(base_url + "efetch.fcgi", timeout=120,
-                              data=dict(db="pubmed", id=",".join(id_list[i:i + 200]), retmode="xml"))
-            r.raise_for_status()
-            for article in ET.fromstring(r.content).findall('.//PubmedArticle'):
+            try:
+                r = requests.post(base_url + "efetch.fcgi", timeout=120,
+                                  data=dict(db="pubmed", id=",".join(id_list[i:i + 200]), retmode="xml"))
+                r.raise_for_status()
+                articles = ET.fromstring(r.content).findall('.//PubmedArticle')
+            except Exception:
+                raise RuntimeError("PubMed 원문 정보 조회 실패") from None
+            for article in articles:
                 try:
                     text = lambda el: "".join(el.itertext()).strip() if el is not None else ""
                     pmid = text(article.find('.//MedlineCitation/PMID'))
@@ -194,16 +209,20 @@ class RecodeWeeklyGenerator:
                               else str(self.current_date.year))
                     abstract_text = " ".join(text(a) for a in article.findall('.//AbstractText') if text(a)) \
                         or "No abstract available"
+                    # 해설(editorial.py)용 — 구획 이름(BACKGROUND: …)을 붙인 영어 초록. 보고서 본문에는 쓰지 않는다
+                    abstract_labeled = "\n".join(
+                        (f"{a.get('Label')}: " if a.get('Label') else "") + text(a)
+                        for a in article.findall('./MedlineCitation/Article/Abstract/AbstractText') if text(a))
 
                     candidates.append({
                         "title": title, "journal": journal, "impact_factor": impact_factor,
                         "authors": authors_str, "date": year, "abstract": abstract_text,
                         "pubmed_url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/" if pmid else None,
                         "pmid": pmid, "doi": ids.get('doi'), "pmcid": ids.get('pmc'), "pmc_release": pmc_release,
-                        "pub_types": pub_types,
+                        "pub_types": pub_types, "abstract_labeled": abstract_labeled,
                     })
-                except Exception as e:
-                    print(f"논문 파싱 오류: {e}")
+                except Exception:
+                    print("논문 파싱 오류")
             time.sleep(0.4)   # NCBI: 키 없이 초당 3회 이하
 
         candidates.sort(key=lambda p: p['impact_factor'], reverse=True)
@@ -251,13 +270,13 @@ class RecodeWeeklyGenerator:
                 for w in r.json().get("results", []):
                     pmid = (w.get("ids", {}).get("pmid") or "").rstrip("/").split("/")[-1]
                     oa = w.get("open_access") or {}
-                    url = oa.get("oa_url") or ""
+                    url = _response_text(oa.get("oa_url") or "", params.get("api_key"))
                     # PubMed 초록 페이지를 '무료 원문'으로 주는 경우가 있어 제외
                     if pmid in chunk and oa.get("is_oa") and url and "pubmed.ncbi.nlm.nih.gov" not in url:
                         chunk[pmid]["is_oa"], chunk[pmid]["fulltext_url"] = True, url
                         found += 1
-            except Exception as e:
-                print(f"OpenAlex 조회 실패 — 출판사 링크로 대신: {e}")
+            except Exception:
+                print("OpenAlex 조회 실패 — 출판사 링크로 대신")
         print(f"무료 원문: {sum(p['is_oa'] for p in papers)}/{len(papers)}편 (PMC {sum(bool(p.get('pmcid')) for p in papers)}, OpenAlex {found})")
 
     def _links_html(self, p: Dict) -> str:
@@ -302,13 +321,13 @@ class RecodeWeeklyGenerator:
                     r.raise_for_status()
                     parts = r.json()["candidates"][0]["content"]["parts"]
                     text = "".join(x.get("text", "") for x in parts if not x.get("thought")).strip()
-                    text = re.sub(r"[*#_`>]+", "", text).strip()
+                    text = re.sub(r"[*#_`>]+", "", _response_text(text, key)).strip()
                     if 120 <= len(text) <= 1200:
                         print(f"에디터 노트: {model} · {len(text)}자")
                         return text, model
                     print(f"에디터 노트 길이 이상({model}, {len(text)}자) — 다음 방법으로")
-                except Exception as e:
-                    print(f"에디터 노트 생성 실패({model}): {e}")
+                except Exception:
+                    print("에디터 노트 생성 실패")
         # 틀 문장 — 키가 없거나 모두 실패했을 때
         a = top[0]
         rest = ", ".join(f"{p['journal']}의 '{p.get('korean_title') or p['title']}'" for p in top[1:3])
@@ -338,8 +357,63 @@ class RecodeWeeklyGenerator:
         hl = [{"title": p["title"], "title_ko": p.get("korean_title"), "journal": p["journal"],
                "if": p["impact_factor"], "pubmed": p.get("pubmed_url"), "fulltext": p.get("fulltext_url"),
                "is_oa": p.get("is_oa", False)} for p in self._highlights(papers, 3)]
+        eds, meta = self._safe_editorial(getattr(self, "editorial", {}), getattr(self, "editorial_meta", {}))
         return {"date": self.report_date, "total": len(papers), "editor_note": note,
-                "editor_source": source, "highlights": hl}
+                "editor_source": source, "highlights": hl,
+                # 홈페이지 TRENDS 해설 카드 — build_trends.py 가 논문마다 ed / 호마다 ed_meta 로 옮긴다
+                "editorial": eds, "editorial_meta": meta}
+
+    EDITORIAL_BUDGET = 900  # 해설 단계 전체(초). 메일은 검수 실패나 시간 초과에도 계속 진행한다.
+
+    @staticmethod
+    def _editorial_failure(reason):
+        return {}, {"status": "failed", "reason": reason, "model": None, "checker": None,
+                    "held": 0, "counts": {"held": 0}}
+
+    @classmethod
+    def _safe_editorial(cls, eds, meta):
+        """JSON 은 짝 없는 서로게이트도 읽으므로 HTML 에 넣을 값 전체를 UTF-8 로 확인한다."""
+        try:
+            if __package__:
+                from .build_trends import public_editorial
+            else:
+                from build_trends import public_editorial
+            return public_editorial(eds, meta)
+        except Exception:
+            return cls._editorial_failure("invalid_output")
+
+    def _editorial(self, papers: List[Dict]) -> tuple:
+        """독립 프로세스 하나에 생성·재시도·검수 시간을 모두 포함한다. 키는 환경 변수로만 전달한다."""
+        deadline = time.monotonic() + self.EDITORIAL_BUDGET
+        try:
+            targets = [{"pmid": str(p["pmid"]), "title": p["title"], "journal": p["journal"],
+                        "abstract": p.get("abstract_labeled") or p.get("abstract") or "",
+                        "pub_types": p.get("pub_types") or []}
+                       for p in papers if p.get("detailed") and p.get("pmid")]
+            data = json.dumps({"issue": self.current_date.strftime("%Y-%m-%d"), "papers": targets,
+                               "budget_sec": self.EDITORIAL_BUDGET}).encode("utf-8")
+            # 종료·출력 처리 시간도 남긴다. 자식의 오류 출력과 원문은 Actions 로 내보내지 않는다.
+            timeout = deadline - time.monotonic() - min(1, self.EDITORIAL_BUDGET * 0.01)
+            if timeout <= 0:
+                return self._editorial_failure("timeout")
+            result = subprocess.run([sys.executable, str(Path(__file__).resolve().with_name("editorial.py"))],
+                                    input=data, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                    timeout=timeout, check=True)
+            output = json.loads(result.stdout)
+            eds, meta = self._safe_editorial(output["editorial"], output["editorial_meta"])
+            ids = {p["pmid"] for p in targets}
+            if meta.get("status") == "ok" and set(eds) != ids:
+                return self._editorial_failure("invalid_output")
+            if time.monotonic() >= deadline:
+                return self._editorial_failure("timeout")
+            held = [pid for pid, ed in eds.items() if ed["mode"] == "hold" and re.fullmatch(r"[0-9]+", pid)]
+            approved = sum(ed["mode"] != "hold" for ed in eds.values())
+            print(f"해설 대상 {len(ids)}편 · 승인 {approved}편 · 보류 {int(meta['held'])}편 · PMID {', '.join(held)}")
+            return eds, meta
+        except subprocess.TimeoutExpired:
+            return self._editorial_failure("timeout")
+        except Exception:
+            return self._editorial_failure("process_error")
 
     def _translate_title(self, title: str) -> str:
         """논문 제목의 한글 번역"""
@@ -358,12 +432,12 @@ class RecodeWeeklyGenerator:
                 if response.status_code == 200:
                     result = response.json()
                     translated_title = result['data']['translations'][0]['translatedText']
-                    return translated_title
+                    return _response_text(translated_title, self.google_api_key)
                 else:
-                    print(f"Google 제목 번역 오류: {response.status_code} - {response.text}")
+                    print(f"Google 제목 번역 오류: HTTP {response.status_code}")
                 
-            except Exception as e:
-                print(f"Google 제목 번역 오류: {e}")
+            except Exception:
+                print("Google 제목 번역 오류")
         
         # Google Translate 사용 불가 시 기본 키워드 번역
         translations = {
@@ -514,7 +588,7 @@ class RecodeWeeklyGenerator:
                 response = requests.post(url, json=data)
                 if response.status_code == 200:
                     result = response.json()
-                    translated_text = result['data']['translations'][0]['translatedText']
+                    translated_text = _response_text(result['data']['translations'][0]['translatedText'], self.google_api_key)
                     
                     # High Impact가 아닌 논문에는 요약 표시 추가
                     if impact_factor <= 30:
@@ -522,10 +596,10 @@ class RecodeWeeklyGenerator:
                     
                     return translated_text
                 else:
-                    print(f"Google 초록 번역 오류: {response.status_code} - {response.text}")
+                    print(f"Google 초록 번역 오류: HTTP {response.status_code}")
                 
-            except Exception as e:
-                print(f"Google 초록 번역 오류: {e}")
+            except Exception:
+                print("Google 초록 번역 오류")
         
         # Google Translate 사용 불가 시 기본 키워드 번역
         sentences = abstract.split('. ')[:3]
@@ -898,6 +972,9 @@ class RecodeWeeklyGenerator:
         
         # 2. 에디터 노트 (보고서 맨 위와 메일 본문에 쓰인다)
         self.editor_note, self.editor_source = self._editor_note(papers)
+
+        # 2-1. 홈페이지 TRENDS 해설(보고서 본문·메일에는 보이지 않고 recode-meta 에만 담긴다)
+        self.editorial, self.editorial_meta = self._editorial(papers)
 
         # 3. HTML 보고서 생성
         print("HTML 보고서 생성 중...")
