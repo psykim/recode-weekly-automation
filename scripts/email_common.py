@@ -23,6 +23,13 @@ from html import escape
 PAGES = "https://psykim.github.io/recode-weekly-automation/reports/"
 HOMEPAGE = "https://recode.re.kr"
 
+
+def issue_url(report_path: str) -> str:
+    """이번 호를 연구팀 홈페이지 TRENDS 의 그 호로 — 홈페이지 유입을 늘린다(2026-12-18 사용자 결정).
+    주소는 TRENDS 블록 JS 가 읽는 #issue-YYYYMMDD. 날짜는 보고서 파일 이름에서(색인의 날짜와 같다)."""
+    m = re.search(r"recode_weekly_(\d{8})_", os.path.basename(report_path))
+    return f"{HOMEPAGE}/TRENDS#issue-{m.group(1)}" if m else f"{HOMEPAGE}/TRENDS"
+
 INTRO = ("RECODE WEEKLY는 분당서울대학교병원 치매극복연구센터(RECODE)가 매주 금요일 보내드리는 논문 브리핑입니다. "
          "지난 한 주 PubMed에 실린 치매·인지·신경퇴행 연구 가운데 영향력지수(IF) 10 이상 학술지의 논문을 골라, "
          "주요 논문은 한글 번역·요약과 함께, 나머지는 목록으로 소개합니다.")
@@ -83,7 +90,8 @@ class EmailSender:
     def create_email_message(self, recipient: dict, report_path: str) -> MIMEMultipart:
         meta = report_meta(report_path)
         date = meta.get("date") or report_date_of(report_path)
-        online = PAGES + os.path.basename(report_path)
+        online = issue_url(report_path)                     # 단추: 홈페이지의 이번 호(서지·링크)
+        full = PAGES + os.path.basename(report_path)        # 번역·요약까지 담긴 보고서(홈페이지엔 번역을 싣지 않는다)
         note = meta.get("editor_note") or ""
         highlights = meta.get("highlights") or []
 
@@ -116,7 +124,7 @@ class EmailSender:
     <div style="text-align:center;margin:26px 0 8px;">
       <a href="{online}" style="display:inline-block;padding:12px 28px;background:#2a5298;color:#fff;text-decoration:none;border-radius:6px;font-weight:600;">이번 호 전체 보기</a>
     </div>
-    <p style="margin:6px 0 0;text-align:center;color:#888;font-size:13px;">같은 내용을 첨부한 HTML 파일로도 보실 수 있습니다.</p>
+    <p style="margin:6px 0 0;text-align:center;color:#888;font-size:13px;">한글 번역·요약은 첨부한 HTML 파일이나 <a href="{full}" style="color:#888;">온라인 보고서</a>에서 보실 수 있습니다.</p>
   </div>
   <p style="text-align:center;color:#888;font-size:12px;margin:16px 0 0;">
     분당서울대학교병원 치매극복연구센터 · <a href="{HOMEPAGE}" style="color:#888;">recode.re.kr</a><br>
@@ -128,7 +136,7 @@ class EmailSender:
             f"RECODE WEEKLY {date}", "", "선생님, 안녕하세요.", "", INTRO, "",
             *(["[이번 호 에디터 노트]", note, ""] if note else []),
             *(["[이번 주 하이라이트]"] + [f"- {h.get('title_ko') or h['title']} ({h['journal']}, IF {h['if']:g})" for h in highlights[:3]] + [""] if highlights else []),
-            f"이번 호 전체 보기: {online}", "", "분당서울대학교병원 치매극복연구센터 · recode.re.kr",
+            f"이번 호 전체 보기: {online}", f"한글 번역·요약 보고서: {full}", "", "분당서울대학교병원 치매극복연구센터 · recode.re.kr",
             "수신을 원하지 않으시면 이 메일에 회신해 주세요.",
         ])
 

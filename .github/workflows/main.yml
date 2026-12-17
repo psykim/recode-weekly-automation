@@ -62,7 +62,21 @@ jobs:
       run: |
         git add reports/*.html web/reports.json web/trends
         git diff --staged --quiet || (git commit -m "새로운 RECODE WEEKLY 보고서 생성 - $(date +'%Y-%m-%d')" && git push)
-        
+
+    - name: 홈페이지가 이번 호를 읽을 수 있을 때까지 기다리기
+      # 메일 단추는 recode.re.kr/TRENDS#issue-YYYYMMDD 로 간다(2026-12-18). 홈페이지는 GitHub Pages 의
+      # web/trends/index.json 을 읽으므로, Pages 배포 전에 메일이 가면 그 호를 못 찾고 목록만 보인다.
+      # 최대 10분 기다리고, 그래도 안 되면 경고만 남기고 보낸다(메일을 막지 않는다).
+      run: |
+        STAMP=$(python -c "import json;print(json.load(open('web/trends/index.json'))['issues'][0]['stamp'])")
+        for i in $(seq 1 40); do
+          if curl -fsS "https://psykim.github.io/recode-weekly-automation/web/trends/index.json?t=$(date +%s)" | grep -q "\"$STAMP\""; then
+            echo "Pages 에 이번 호($STAMP) 반영됨 — ${i}회째 확인"; exit 0
+          fi
+          sleep 15
+        done
+        echo "::warning::10분 안에 Pages 에 이번 호가 보이지 않음 — 그대로 발송"
+
     - name: 이메일 발송
       env:
         SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
