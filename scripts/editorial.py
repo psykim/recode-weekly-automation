@@ -31,8 +31,16 @@ import requests
 VERSION = 3
 PUBMED_EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-EDITORIAL_MODELS = ["gemini-4-carbon", "gemini-3.1-pro-preview", "gemini-3.8-flash"]
-CHECK_MODELS = ["gemini-3.1-pro-preview", "gemini-4-carbon", "gemini-3.8-flash"]
+# 모델은 "제공자:모델". 제공자: gemini(GEMINI_API_KEY) · openai(OPENAI_API_KEY, Actions Secret 이 생기면 켜진다) ·
+# codex·claude(이 맥의 구독 CLI — EDITORIAL_LOCAL_CLI=1 일 때만, 지난 호 소급용). 2026-12-18 Gemini 크레딧 소진 대비.
+EDITORIAL_MODELS = ["gemini:gemini-4-carbon", "gemini:gemini-3.1-pro-preview", "gemini:gemini-3.8-flash",
+                    "openai:" + os.getenv("EDITORIAL_OPENAI_MODEL", "gpt-6.2-astra"),
+                    "codex:gpt-6.3-astra"]
+CHECK_MODELS = ["gemini:gemini-3.1-pro-preview", "gemini:gemini-4-carbon", "gemini:gemini-3.8-flash",
+                "claude:claude-opus-5-5",
+                "openai:" + os.getenv("EDITORIAL_OPENAI_CHECK_MODEL", "gpt-6.2-sol"),
+                "codex:gpt-6.2-sol"]
+OPENAI_URL = "https://api.openai.com/v1/chat/completions"
 
 # ── 데이터 계약 ────────────────────────────────────────────────────────────────
 MODES = ("research", "review", "perspective", "commentary", "no_abstract")
@@ -299,6 +307,68 @@ def _gemini_json(model: str, prompt: str, key: str, timeout: float = CALL_TIMEOU
         return _loads(text)
 
 
+def _openai_json(model: str, prompt: str, key: str, timeout: float = CALL_TIMEOUT):
+    r = requests.post(OPENAI_URL, timeout=timeout, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                      json={"model": model, "messages": [{"role": "user", "content": prompt}],
+                            "response_format": {"type": "json_object"}})
+    if r.status_code != 200:
+        raise _HTTPFailure(r.status_code)
+    return _loads(r.json()["choices"][0]["message"]["content"] or "")
+
+
+def _cli_json(provider: str, model: str, prompt: str, timeout: float = CALL_TIMEOUT):
+    """이 맥의 구독 CLI(codex · claude)로 한 번 — 도구 없이 글만. 소급(backfill)용, Actions 에서는 꺼져 있다."""
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        if provider == "codex":
+            out = os.path.join(d, "last.txt")
+            cmd = ["codex", "exec", "-m", model, "-c", 'model_reasoning_effort="medium"', "--skip-git-repo-check",
+                   "-s", "read-only", "-o", out, "-"]
+            subprocess.run(cmd, input=prompt, text=True, cwd=d, timeout=timeout, capture_output=True, check=True)
+            text = open(out, encoding="utf-8").read()
+        else:
+            cmd = ["claude", "-p", "--model", model, "--output-format", "text",
+                   "--disallowedTools", "Bash,Edit,Write,Read,Glob,Grep,WebFetch,WebSearch,Task,NotebookEdit"]
+            text = subprocess.run(cmd, input=prompt, text=True, cwd=d, timeout=timeout, capture_output=True, check=True).stdout
+    return _loads(text)
+
+
+def _spec(m: str) -> tuple:
+    """"제공자:모델" → (제공자, 모델). 제공자 표시가 없으면 Gemini(예전 표기 호환)."""
+    return tuple(m.split(":", 1)) if ":" in m else ("gemini", m)
+
+
+def _providers(gemini_key: str = None):
+    """지금 쓸 수 있는 제공자 → 키(CLI 는 ""). gemini_key 를 주면 환경 변수보다 먼저 쓴다."""
+    import shutil
+    avail = {}
+    g = (gemini_key or os.getenv("GEMINI_API_KEY") or "").strip()
+    if g:
+        avail["gemini"] = g
+    if (os.getenv("OPENAI_API_KEY") or "").strip():
+        avail["openai"] = os.getenv("OPENAI_API_KEY").strip()
+    if os.getenv("EDITORIAL_LOCAL_CLI") == "1":
+        for cli in ("codex", "claude"):
+            if shutil.which(cli):
+                avail[cli] = ""
+    return avail
+
+
+def _call(spec: str, prompt: str, avail: dict, timeout: float):
+    provider, model = _spec(spec)
+    if provider == "gemini":
+        raw = _gemini_json(model, prompt, avail["gemini"], timeout)
+    elif provider == "openai":
+        raw = _openai_json(model, prompt, avail["openai"], timeout)
+    else:
+        raw = _cli_json(provider, model, prompt, timeout)
+    for k in avail.values():
+        if k:
+            _reject_echo(raw, k)
+    return raw
+
+
 def _reject_echo(value, key):
     """오류 응답뿐 아니라 파싱된 초안·검수 설명에 키가 반사된 경우도 버린다."""
     if isinstance(value, str) and key in value:
@@ -314,7 +384,8 @@ def _reject_echo(value, key):
 
 
 def _key(key=None):
-    return (key or os.getenv("GEMINI_API_KEY") or "").strip() or None
+    """예전 호출 방식 호환 — key 를 주면 Gemini 키로 쓴다. 쓸 수 있는 제공자가 하나라도 있으면 그 표."""
+    return _providers(key) or None
 
 
 def _timeout_left(deadline):
@@ -333,23 +404,22 @@ def generate(issue_date: str, papers: list, key: str = None, deadline: float = N
     deadline(time.monotonic() 기준 시각)을 주면 그때를 넘겨 다음 모델을 부르지 않는다.
     """
     info = {"model": None, "reason": "", "attempts": []}
-    key = _key(key)
-    if not key:
-        info["reason"] = "GEMINI_API_KEY 없음"
+    avail = _key(key)
+    if not avail:
+        info["reason"] = "쓸 수 있는 모델 없음(API 키·CLI)"
         return {}, info
     if not papers:
         info["reason"] = "논문 없음"
         return {}, info
     prompt = build_generate_prompt(issue_date, papers)
-    for model in EDITORIAL_MODELS:
+    for model in [m for m in EDITORIAL_MODELS if _spec(m)[0] in avail]:
         t0 = time.monotonic()
         timeout = _timeout_left(deadline)
         if timeout is None:
             info["attempts"].append({"model": model, "ok": False, "sec": 0, "error": "시간 예산 소진"})
             break
         try:
-            raw = _gemini_json(model, prompt, key, timeout)
-            _reject_echo(raw, key)
+            raw = _call(model, prompt, avail, timeout)
             if not isinstance(raw, dict) or not isinstance(raw.get("items"), list):
                 raise RuntimeError("items 목록이 없음")
             info["attempts"].append({"model": model, "ok": True, "sec": round(time.monotonic() - t0, 1)})
@@ -453,13 +523,17 @@ def check(eds: dict, papers: list, gen_model: str = None, key: str = None, deadl
     검수 결과에 빠진 id 는 ok=false("검수 결과 없음")로 채운다. 모든 검수 모델이 실패하면 ({}, info(reason 있음)).
     """
     info = {"model": None, "reason": "", "attempts": []}
-    key = _key(key)
+    avail = _key(key)
     if not eds:
         return {}, info
-    if not key:
-        info["reason"] = "GEMINI_API_KEY 없음"
+    if not avail:
+        info["reason"] = "쓸 수 있는 모델 없음(API 키·CLI)"
         return {}, info
-    order = [m for m in CHECK_MODELS if m != gen_model]
+    gen_family, gen_name = _spec(gen_model) if gen_model else ("", "")
+    # 생성 모델은 절대 쓰지 않는다. 생성이 Gemini 가 아니면 다른 회사 모델(Claude·Gemini)을 먼저.
+    order = [m for m in CHECK_MODELS if _spec(m)[0] in avail and _spec(m)[1] != gen_name]
+    if gen_family in ("openai", "codex"):
+        order.sort(key=lambda m: _spec(m)[0] in ("openai", "codex"))
     prompt = build_check_prompt(eds, papers)
     for model in order:
         t0 = time.monotonic()
@@ -468,8 +542,7 @@ def check(eds: dict, papers: list, gen_model: str = None, key: str = None, deadl
             info["attempts"].append({"model": model, "ok": False, "sec": 0, "error": "시간 예산 소진"})
             break
         try:
-            raw = _gemini_json(model, prompt, key, timeout)
-            _reject_echo(raw, key)
+            raw = _call(model, prompt, avail, timeout)
             rows = raw.get("results") if isinstance(raw, dict) else None
             if not isinstance(rows, list):
                 raise RuntimeError("results 목록이 없음")
@@ -538,9 +611,8 @@ def run(issue_date: str, papers: list, key: str = None, budget_sec: float = None
     try:
         if not papers:
             return finish("empty", "대상 논문 없음")
-        key = _key(key)
-        if not key:
-            return finish("skipped", "GEMINI_API_KEY 없음")
+        if not _key(key):
+            return finish("skipped", "쓸 수 있는 모델 없음(API 키·CLI)")
         titles = {p["pmid"]: p.get("title") or "" for p in papers}
 
         raw, ginfo = generate(issue_date, papers, key, deadline)

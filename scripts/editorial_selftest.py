@@ -210,7 +210,9 @@ class Pipeline(Offline):
                 api.side_effect = [{"items": [card(), card("222", comment="")]}] + [RuntimeError(KEY)] * len(models)
                 eds, meta, report = E.run(DATE, [paper(), paper("222")], KEY)
                 calls = [c.args[0] for c in api.call_args_list]
-                self.assertEqual(calls[1:], [m for m in models if m != calls[0]])
+                # 시험 환경엔 Gemini 키만 있다 — 다른 제공자(openai·codex·claude) 항목은 건너뛴다. 생성 모델은 검수에 다시 쓰지 않는다.
+                expect = [E._spec(m)[1] for m in models if E._spec(m)[0] == "gemini" and E._spec(m)[1] != calls[0]]
+                self.assertEqual(calls[1:], expect)
                 self.assertEqual((eds, meta["status"], meta["checker"]), ({}, "failed", None))
                 self.assertCounts(meta, report, 2)
                 self.assertNotIn(KEY, E.format_report(report))
