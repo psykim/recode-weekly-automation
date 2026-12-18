@@ -94,6 +94,7 @@ class EmailSender:
         full = PAGES + os.path.basename(report_path)        # 번역·요약까지 담긴 보고서(홈페이지엔 번역을 싣지 않는다)
         note = meta.get("editor_note") or ""
         highlights = meta.get("highlights") or []
+        news = meta.get("site_news") or []          # 홈페이지 수상·활동·행사 새 글(2026-12-18)
 
         msg = MIMEMultipart('mixed')
         msg['From'] = f"{self.sender_name} <{self.sender_email}>"
@@ -108,6 +109,15 @@ class EmailSender:
             + (f' · <a href="{escape(h["pubmed"])}" {a}>PubMed</a>' if h.get("pubmed") else "")
             + (f' · <a href="{escape(h["fulltext"])}" {a}>{"무료 원문" if h.get("is_oa") else "출판사 원문"}</a>' if h.get("fulltext") else "")
             + '</span></li>' for h in highlights[:3])
+        chip = {"AWARDS": "#c0392b", "ACTIVITIES": "#2f6f84", "EVENTS": "#8a6d1f"}
+        news_html = "".join(
+            f'<li style="margin:0 0 9px;list-style:none;">'
+            f'<span style="display:inline-block;min-width:34px;padding:1px 6px;margin-right:8px;border-radius:3px;font-size:11px;font-weight:700;'
+            f'color:#fff;background:{chip.get(n["board"], "#555")};text-align:center;">{escape(n["label"])}</span>'
+            f'<a href="{escape(n["url"])}" style="color:#222;text-decoration:none;font-weight:600;">{escape(n["title"])}</a>'
+            f'<span style="color:#888;font-size:13px;">' + (f' · {escape(n["detail"])}' if n.get("detail") else "")
+            + f' · {int(n["date"][5:7])}.{int(n["date"][8:10])}</span></li>' for n in news[:12])
+        boards = " · ".join(f'<a href="{HOMEPAGE}/{b}" {a}>{l}</a>' for b, l in (("AWARDS", "수상"), ("ACTIVITIES", "활동"), ("EVENTS", "행사")))
 
         html_body = f"""<html><body style="margin:0;background:#f4f5f7;">
 <div style="max-width:620px;margin:0 auto;padding:24px 16px;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif;color:#222;line-height:1.7;font-size:15px;">
@@ -121,6 +131,7 @@ class EmailSender:
     <p style="margin:0 0 14px;color:#555;font-size:14px;">{escape(INTRO)}</p>
     {f'<h3 style="margin:22px 0 10px;font-size:16px;color:#1e3c72;">✍️ 이번 호 에디터 노트</h3>{note_html}' if note_html else ''}
     {f'<h3 style="margin:22px 0 10px;font-size:16px;color:#1e3c72;">📌 이번 주 하이라이트</h3><ol style="padding-left:20px;margin:0;">{hl_html}</ol>' if hl_html else ''}
+    {f'<h3 style="margin:24px 0 10px;font-size:16px;color:#1e3c72;">🎉 연구팀 소식</h3><ul style="padding:0;margin:0;">{news_html}</ul><p style="margin:6px 0 0;font-size:13px;color:#888;">홈페이지에서 더 보기: {boards}</p>' if news_html else ''}
     <div style="text-align:center;margin:26px 0 8px;">
       <a href="{online}" style="display:inline-block;padding:12px 28px;background:#2a5298;color:#fff;text-decoration:none;border-radius:6px;font-weight:600;">이번 호 전체 보기</a>
     </div>
@@ -136,6 +147,7 @@ class EmailSender:
             f"RECODE WEEKLY {date}", "", "선생님, 안녕하세요.", "", INTRO, "",
             *(["[이번 호 에디터 노트]", note, ""] if note else []),
             *(["[이번 주 하이라이트]"] + [f"- {h.get('title_ko') or h['title']} ({h['journal']}, IF {h['if']:g})" for h in highlights[:3]] + [""] if highlights else []),
+            *(["[연구팀 소식]"] + [f"- [{n['label']}] {n['title']}" + (f" ({n['detail']})" if n.get("detail") else "") + f" {n['url']}" for n in news[:12]] + [""] if news else []),
             f"이번 호 전체 보기: {online}", f"한글 번역·요약 보고서: {full}", "", "분당서울대학교병원 치매극복연구센터 · recode.re.kr",
             "수신을 원하지 않으시면 이 메일에 회신해 주세요.",
         ])

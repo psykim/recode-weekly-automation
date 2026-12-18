@@ -360,6 +360,8 @@ class RecodeWeeklyGenerator:
         eds, meta = self._safe_editorial(getattr(self, "editorial", {}), getattr(self, "editorial_meta", {}))
         return {"date": self.report_date, "total": len(papers), "editor_note": note,
                 "editor_source": source, "highlights": hl,
+                # 연구팀 홈페이지 AWARDS·ACTIVITIES·EVENTS 새 글(메일 '연구팀 소식' 칸, 2026-12-18)
+                "site_news": getattr(self, "site_news", []),
                 # 홈페이지 TRENDS 해설 카드 — build_trends.py 가 논문마다 ed / 호마다 ed_meta 로 옮긴다
                 "editorial": eds, "editorial_meta": meta}
 
@@ -962,6 +964,37 @@ class RecodeWeeklyGenerator:
         
         return filepath
     
+    def _site_news(self):
+        """직전 호를 보낸 날(한국 시간)부터 오늘까지 홈페이지에 올라온 수상·활동·행사 글. 실패하면 [] — 메일은 그대로.
+
+        보고서 파일 이름의 시각은 Actions 의 UTC 다. 홈페이지 날짜는 한국 시간이라 +9시간으로 맞춘다.
+        직전 호 날짜도 포함하고(보낸 뒤 그날 올라온 글), 직전 호 메일에 이미 실린 글(링크)은 뺀다.
+        """
+        try:
+            import site_news
+            from datetime import timedelta
+            kst = lambda d: d + timedelta(hours=9)
+            now_kst = kst(datetime.utcnow())
+            reports = sorted(Path(__file__).resolve().parent.parent.glob("reports/recode_weekly_*.html"))
+            reports = [f for f in reports if f.stem.replace("recode_weekly_", "") < self.file_timestamp]
+            sent, since = set(), (now_kst - timedelta(days=7)).date()
+            if reports:
+                last = reports[-1]
+                since = kst(datetime.strptime(last.stem.replace("recode_weekly_", ""), "%Y%m%d_%H%M%S")).date()
+                m = re.search(r'<script type="application/json" id="recode-meta">(.*?)</script>',
+                              last.read_text(encoding="utf-8"), re.S)
+                if m:
+                    sent = {x.get("url") for x in (json.loads(m.group(1)).get("site_news") or [])}
+            news, rep = site_news.collect(since, now_kst.date())
+            news = [x for x in news if x["url"] not in sent]
+            print(f"연구팀 소식: {rep['since']}~{rep['until']} · {len(news)}건 · " +
+                  " · ".join(f"{k} {v}" for k, v in rep['counts'].items()) +
+                  (f" · 실패 {sorted(rep['errors'])}" if rep['errors'] else ""))
+            return news
+        except Exception as e:
+            print(f"연구팀 소식 건너뜀: {type(e).__name__}")
+            return []
+
     def run(self):
         """메인 실행 함수"""
         print(f"RECODE WEEKLY 보고서 생성 시작 - {self.report_date}")
@@ -975,6 +1008,9 @@ class RecodeWeeklyGenerator:
 
         # 2-1. 홈페이지 TRENDS 해설(보고서 본문·메일에는 보이지 않고 recode-meta 에만 담긴다)
         self.editorial, self.editorial_meta = self._editorial(papers)
+
+        # 2-2. 연구팀 홈페이지 새 글(메일 '연구팀 소식')
+        self.site_news = self._site_news()
 
         # 3. HTML 보고서 생성
         print("HTML 보고서 생성 중...")
