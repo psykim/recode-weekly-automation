@@ -134,7 +134,7 @@ class EmailSender:
             + (f' · <a href="{escape(h["pubmed"])}" {a}>PubMed</a>' if h.get("pubmed") else "")
             + (f' · <a href="{escape(h["fulltext"])}" {a}>{"무료 원문" if h.get("is_oa") else "출판사 원문"}</a>' if h.get("fulltext") else "")
             + '</span></li>' for h in highlights[:3])
-        chip = {"AWARDS": "#c0392b", "ACTIVITIES": "#2f6f84", "EVENTS": "#8a6d1f"}
+        chip = {"AWARDS": "#c0392b", "ACTIVITIES": "#2f6f84", "EVENTS": "#8a6d1f", "HOME": "#1e3c72"}
         news_html = "".join(
             f'<li style="margin:0 0 9px;list-style:none;">'
             f'<span style="display:inline-block;min-width:34px;padding:1px 6px;margin-right:8px;border-radius:3px;font-size:11px;font-weight:700;'
