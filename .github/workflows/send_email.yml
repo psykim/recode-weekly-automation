@@ -11,6 +11,10 @@ on:
         description: '시험 발송 — 보내는 사람(관리자)에게만'
         type: boolean
         default: false
+      only_collab:
+        description: 'KLOSCAD 공동연구자 명단에만 보낸다(새 수신자에게 지난 호 한 번)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -42,6 +46,8 @@ jobs:
         TEST_ONLY: ${{ github.event.inputs.test_only }}
         RECIPIENTS_JSON: ${{ secrets.RECIPIENTS_JSON }}     # 비공개 수신자 명단 — 없으면 database/recipients.json
         RECIPIENTS_EXTRA_JSON: ${{ secrets.RECIPIENTS_EXTRA_JSON }}   # 추가 수신자(2026-12-21)
+        RECIPIENTS_COLLAB_JSON: ${{ secrets.RECIPIENTS_COLLAB_JSON }}   # KLOSCAD 공동연구자(2026-12-22)
+        ONLY_COLLAB: ${{ github.event.inputs.only_collab }}
         UNSUBSCRIBED_JSON: ${{ secrets.UNSUBSCRIBED_JSON }}         # 수신 거부(2026-12-21)
         REPORT_FILENAME: ${{ github.event.inputs.report_filename }}
       run: |

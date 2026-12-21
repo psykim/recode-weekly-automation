@@ -4,7 +4,7 @@
 본문 = 고정 소개 + 이번 호 에디터 노트(Gemini, 보고서 생성 때 만들어 보고서 HTML 의
 <script id="recode-meta"> 에 넣어 둔다) + 하이라이트 3편 + 온라인 보기 단추. 보고서는 HTML 파일로 첨부.
 
-수신자: GitHub Secret RECIPIENTS_JSON(비공개)이 있으면 그것을 쓰고, RECIPIENTS_EXTRA_JSON(추가)을 합치고 UNSUBSCRIBED_JSON(수신 거부)을 뺀다(2026-12-21). 저장소는 공개라
+수신자: GitHub Secret RECIPIENTS_JSON(비공개)이 있으면 그것을 쓰고, RECIPIENTS_EXTRA_JSON(추가)·RECIPIENTS_COLLAB_JSON(KLOSCAD 공동연구자, 2026-12-22)을 합치고 UNSUBSCRIBED_JSON(수신 거부)을 뺀다(2026-12-21). 저장소는 공개라
 멤버 이메일을 database/recipients.json 에 넣으면 안 된다(2026-10-18).
 형식: [{"email": "a@b.c"}, ...] 또는 {"recipients": [...]}. 인사는 실명 없이 모두 '선생님, 안녕하세요.'(2026-10-18 사용자 결정)
 """
@@ -92,6 +92,13 @@ class EmailSender:
         if extra:
             people = list(people) + list(extra)
             source += f" + RECIPIENTS_EXTRA_JSON {len(extra)}명"
+        # 2026-12-22 KLOSCAD 공동연구자(대표 지시) — 또 다른 Secret. ONLY_COLLAB=true 면 이 명단에만 보낸다(지난 호를 새 수신자에게만 한 번 보낼 때).
+        collab = people_of(os.environ.get('RECIPIENTS_COLLAB_JSON', '').strip())
+        if os.environ.get('ONLY_COLLAB', '').lower() == 'true':
+            people, source = list(collab), f"RECIPIENTS_COLLAB_JSON {len(collab)}명만"
+        elif collab:
+            people = list(people) + list(collab)
+            source += f" + RECIPIENTS_COLLAB_JSON {len(collab)}명"
         # 2026-12-21 수신 거부 명단(Secret UNSUBSCRIBED_JSON: ["a@b.c", ...] 또는 [{"email": ...}])
         unsub = {(u.get('email') if isinstance(u, dict) else u).strip().lower()
                  for u in people_of(os.environ.get('UNSUBSCRIBED_JSON', '').strip()) if u}
