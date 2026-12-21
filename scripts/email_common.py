@@ -172,7 +172,8 @@ class EmailSender:
   {f'<div style="{sec}">{kick("Highlights · 이번 주 하이라이트")}<table {tbl}>{hl_html}</table><div style="border-top:1px solid {RULE};font-size:0;line-height:0;">&nbsp;</div></div>' if hl_html else ''}
   {f'<div style="{sec}">{kick("From the lab · 연구팀 소식")}<table {tbl}>{news_html}</table><div style="border-top:1px solid {RULE};padding-top:10px;font-size:12px;color:{MUTE};">홈페이지에서 더 보기: {boards}</div></div>' if news_html else ''}
   <div style="{sec}text-align:center;">
-    <a href="{online}" style="display:inline-block;padding:13px 30px;background:{INK};color:#ffffff;text-decoration:none;font-family:Arial,{SANS};font-size:13px;font-weight:700;letter-spacing:.08em;">이번 호 전체 보기 &rarr;</a>
+    <a href="{online}" style="display:inline-block;padding:13px 30px;background:{INK};color:#ffffff;text-decoration:none;font-family:Arial,{SANS};font-size:13px;font-weight:700;letter-spacing:.08em;margin:0 4px 8px;border:1px solid {INK};">이번 호 전체 보기 &rarr;</a>
+    <a href="{HOMEPAGE}" style="display:inline-block;padding:13px 30px;background:{PAPER};color:{INK};text-decoration:none;font-family:Arial,{SANS};font-size:13px;font-weight:700;letter-spacing:.08em;margin:0 4px 8px;border:1px solid {INK};">RECODE 홈페이지 &rarr;</a>
     <p style="margin:12px 0 0;color:{MUTE};font-size:12.5px;">한글 번역·요약은 첨부한 HTML 파일이나 <a href="{full}" style="color:{MUTE};text-decoration:underline;">온라인 보고서</a>에서 보실 수 있습니다.</p>
   </div>
   <div style="margin-top:34px;padding-top:14px;border-top:1px solid {INK};text-align:center;color:{MUTE};font-size:12px;line-height:1.8;">
@@ -186,7 +187,7 @@ class EmailSender:
             *(["[이번 호 에디터 노트]", note, ""] if note else []),
             *(["[이번 주 하이라이트]"] + [f"- {h.get('title_ko') or h['title']} ({h['journal']}, IF {h['if']:g})" for h in highlights[:3]] + [""] if highlights else []),
             *(["[연구팀 소식]"] + [f"- [{n['label']}] {n['title']}" + (f" ({n['detail']})" if n.get("detail") else "") + f" {n['url']}" for n in news[:12]] + [""] if news else []),
-            f"이번 호 전체 보기: {online}", f"한글 번역·요약 보고서: {full}", "", "분당서울대학교병원 치매극복연구센터 · recode.re.kr",
+            f"이번 호 전체 보기: {online}", f"RECODE 홈페이지: {HOMEPAGE}", f"한글 번역·요약 보고서: {full}", "", "분당서울대학교병원 치매극복연구센터 · recode.re.kr",
             f"더 받지 않으시려면 '수신 거부'라고 회신해 주세요: {self.sender_email}",
         ])
 
