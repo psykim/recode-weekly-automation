@@ -41,6 +41,8 @@ jobs:
         SENDER_NAME: ${{ secrets.SENDER_NAME }}
         TEST_ONLY: ${{ github.event.inputs.test_only }}
         RECIPIENTS_JSON: ${{ secrets.RECIPIENTS_JSON }}     # 비공개 수신자 명단 — 없으면 database/recipients.json
+        RECIPIENTS_EXTRA_JSON: ${{ secrets.RECIPIENTS_EXTRA_JSON }}   # 추가 수신자(2026-12-21)
+        UNSUBSCRIBED_JSON: ${{ secrets.UNSUBSCRIBED_JSON }}         # 수신 거부(2026-12-21)
         REPORT_FILENAME: ${{ github.event.inputs.report_filename }}
       run: |
         cd scripts

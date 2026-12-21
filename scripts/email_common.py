@@ -4,12 +4,13 @@
 본문 = 고정 소개 + 이번 호 에디터 노트(Gemini, 보고서 생성 때 만들어 보고서 HTML 의
 <script id="recode-meta"> 에 넣어 둔다) + 하이라이트 3편 + 온라인 보기 단추. 보고서는 HTML 파일로 첨부.
 
-수신자: GitHub Secret RECIPIENTS_JSON(비공개)이 있으면 그것만 쓴다. 저장소는 공개라
+수신자: GitHub Secret RECIPIENTS_JSON(비공개)이 있으면 그것을 쓰고, RECIPIENTS_EXTRA_JSON(추가)을 합치고 UNSUBSCRIBED_JSON(수신 거부)을 뺀다(2026-12-21). 저장소는 공개라
 멤버 이메일을 database/recipients.json 에 넣으면 안 된다(2026-10-18).
 형식: [{"email": "a@b.c"}, ...] 또는 {"recipients": [...]}. 인사는 실명 없이 모두 '선생님, 안녕하세요.'(2026-10-18 사용자 결정)
 """
 
 import json
+from urllib.parse import quote
 import os
 import re
 import smtplib
@@ -72,18 +73,40 @@ class EmailSender:
         if os.environ.get('TEST_ONLY', '').lower() == 'true':
             print("시험 발송 — 보내는 사람 주소로만")
             return [{"name": "", "email": self.sender_email}]
+        def people_of(raw):
+            data = json.loads(raw) if raw else []
+            return data.get('recipients', []) if isinstance(data, dict) else data
         raw = os.environ.get('RECIPIENTS_JSON', '').strip()
         if raw:
-            data = json.loads(raw)
+            people = people_of(raw)
             source = "RECIPIENTS_JSON(Secret)"
         else:
             path = os.path.join(os.path.dirname(__file__), '..', 'database', 'recipients.json')
             if not os.path.exists(path):
                 return []
-            data = json.load(open(path, encoding='utf-8'))
+            people = people_of(open(path, encoding='utf-8').read())
             source = "database/recipients.json"
-        people = data.get('recipients', []) if isinstance(data, dict) else data
-        people = [r for r in people if r.get('email') and r.get('active', True)]
+        # 2026-12-21 추가 수신자(뇌인지과학과 교수 등)는 따로 둔 Secret 에서 합친다 — 기존 명단은 읽을 수 없어 덮어쓰지 않는다
+        extra = people_of(os.environ.get('RECIPIENTS_EXTRA_JSON', '').strip())
+        if extra:
+            people = list(people) + list(extra)
+            source += f" + RECIPIENTS_EXTRA_JSON {len(extra)}명"
+        # 2026-12-21 수신 거부 명단(Secret UNSUBSCRIBED_JSON: ["a@b.c", ...] 또는 [{"email": ...}])
+        unsub = {(u.get('email') if isinstance(u, dict) else u).strip().lower()
+                 for u in people_of(os.environ.get('UNSUBSCRIBED_JSON', '').strip()) if u}
+        seen, merged, dropped = set(), [], 0
+        for r in people:
+            e = (r.get('email') or '').strip().lower()
+            if not e or not r.get('active', True) or e in seen:
+                continue
+            seen.add(e)
+            if e in unsub:
+                dropped += 1
+                continue
+            merged.append(r)
+        people = merged
+        if dropped:
+            source += f", 수신 거부 {dropped}명 제외"
         print(f"수신자 {len(people)}명 ({source})")
         return people
 
@@ -99,6 +122,8 @@ class EmailSender:
         msg = MIMEMultipart('mixed')
         msg['From'] = f"{self.sender_name} <{self.sender_email}>"
         msg['To'] = recipient['email']
+        unsub_mail = f"mailto:{self.sender_email}?subject={quote('RECODE WEEKLY 수신 거부')}&body={quote('이 주소로 RECODE WEEKLY를 그만 받겠습니다.')}"
+        msg['List-Unsubscribe'] = f"<mailto:{self.sender_email}?subject={quote('RECODE WEEKLY unsubscribe')}>"
         msg['Subject'] = f"RECODE WEEKLY {date} — 이번 주 치매·인지 연구 {meta.get('total', '')}{'편' if meta.get('total') else ''}".rstrip(" —")
 
         a = 'style="color:#2a5298;text-decoration:none;"'
@@ -139,7 +164,7 @@ class EmailSender:
   </div>
   <p style="text-align:center;color:#888;font-size:12px;margin:16px 0 0;">
     분당서울대학교병원 치매극복연구센터 · <a href="{HOMEPAGE}" style="color:#888;">recode.re.kr</a><br>
-    수신을 원하지 않으시면 이 메일에 회신해 주세요.
+    더 받지 않으시려면 <a href="{unsub_mail}" style="color:#888;text-decoration:underline;">수신 거부</a>를 눌러 주세요(이 메일에 회신하셔도 됩니다).
   </p>
 </div></body></html>"""
 
@@ -149,7 +174,7 @@ class EmailSender:
             *(["[이번 주 하이라이트]"] + [f"- {h.get('title_ko') or h['title']} ({h['journal']}, IF {h['if']:g})" for h in highlights[:3]] + [""] if highlights else []),
             *(["[연구팀 소식]"] + [f"- [{n['label']}] {n['title']}" + (f" ({n['detail']})" if n.get("detail") else "") + f" {n['url']}" for n in news[:12]] + [""] if news else []),
             f"이번 호 전체 보기: {online}", f"한글 번역·요약 보고서: {full}", "", "분당서울대학교병원 치매극복연구센터 · recode.re.kr",
-            "수신을 원하지 않으시면 이 메일에 회신해 주세요.",
+            f"더 받지 않으시려면 '수신 거부'라고 회신해 주세요: {self.sender_email}",
         ])
 
         alt = MIMEMultipart('alternative')
