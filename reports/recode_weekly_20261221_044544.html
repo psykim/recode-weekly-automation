@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RECODE WEEKLY - 2026.12.21</title>
+    <style>
+        body {
+            font-family: -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+            line-height: 1.8;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            min-height: 220px;
+        }
+        .logo-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 650px;
+            height: 240px;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 3.5em;
+            font-weight: 900;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-family: 'Arial Black', sans-serif;
+        }
+        .header .subtitle {
+            font-size: 1.2em;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .stat {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .stat:hover {
+            transform: translateY(-5px);
+        }
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2a5298;
+        }
+        .section {
+            margin: 40px 0;
+        }
+        .section-title {
+            font-size: 1.8em;
+            color: #1e3c72;
+            border-bottom: 3px solid #2a5298;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .paper {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .paper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        .paper-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin: 0 0 10px 0;
+        }
+        .korean-title {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        .badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .if-badge {
+            background: #f0f8ff;
+            color: #2a5298;
+        }
+        .journal-badge {
+            background: #fff0f5;
+            color: #d1208a;
+        }
+        .meta-info {
+            font-size: 0.9em;
+            color: #666;
+            margin: 10px 0;
+        }
+        .korean-abstract {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .korean-abstract h4 {
+            margin: 0 0 10px 0;
+            color: #2a5298;
+        }
+        .high-if {
+            border-left: 4px solid #ff6b6b;
+        }
+        .mid-if {
+            border-left: 4px solid #4ecdc4;
+        }
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+        .footer a {
+            color: #2a5298;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <svg class="logo-bg" viewBox="0 0 800 240" xmlns="http://www.w3.org/2000/svg">
+            <!-- RECODE 로고 SVG -->
+            <g transform="translate(0, -30)">
+                <circle cx="80" cy="120" r="45" fill="white" opacity="0.3"/>
+                <rect x="45" y="90" width="70" height="60" rx="10" fill="white" opacity="0.3"/>
+                <circle cx="80" cy="100" r="15" fill="white" opacity="0.5"/>
+                <circle cx="65" cy="125" r="8" fill="white" opacity="0.5"/>
+                <circle cx="95" cy="125" r="8" fill="white" opacity="0.5"/>
+                <path d="M60 140 Q80 150 100 140" stroke="white" stroke-width="3" fill="none" opacity="0.5"/>
+            </g>
+            
+            <text x="400" y="170" font-family="Arial Black, sans-serif" font-size="85" font-weight="900" text-anchor="middle" fill="white" letter-spacing="-2">
+                <tspan opacity="0.35">RE</tspan><tspan opacity="1">CO</tspan><tspan opacity="0.35">DE</tspan>
+            </text>
+            
+            <g transform="translate(700, -30)">
+                <rect x="0" y="85" width="50" height="70" rx="8" fill="white" opacity="0.3"/>
+                <circle cx="25" cy="95" r="4" fill="white" opacity="0.5"/>
+                <rect x="10" y="105" width="30" height="3" rx="1.5" fill="white" opacity="0.5"/>
+                <rect x="10" y="115" width="30" height="3" rx="1.5" fill="white" opacity="0.5"/>
+                <rect x="10" y="125" width="20" height="3" rx="1.5" fill="white" opacity="0.5"/>
+                <rect x="10" y="135" width="25" height="3" rx="1.5" fill="white" opacity="0.5"/>
+                <rect x="10" y="145" width="15" height="3" rx="1.5" fill="white" opacity="0.5"/>
+            </g>
+            
+            <text x="400" y="250" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="white" letter-spacing="3" opacity="0.5" font-weight="600">
+                RESEARCH CENTER FOR OVERCOMING DEMENTIA
+            </text>
+        </svg>
+        <h1>RECODE WEEKLY</h1>
+        <div class="subtitle">분당서울대학교병원 치매극복연구센터 | 2026.12.21</div>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-number">10</div>
+            <div>이번 주 논문</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">1</div>
+            <div>High Impact</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">9</div>
+            <div>주목할 논문</div>
+        </div>
+    </div>
+
+    <section class="section"><h2 class="section-title">✍️ 이번 호 에디터 노트</h2><p style="line-height: 1.8; margin: 0 0 12px;">이번 호에는 지난 한 주 치매·인지·신경퇴행 분야에서 IF 10 이상 학술지에 실린 논문 10편을 모았습니다. 가장 먼저 소개할 논문은 Lancet (London, England)(IF 88.5)에 실린 &#x27;31세 여성에게서 나타난 급속 진행성 치매 및 난치성 불면증.&#x27;입니다. 이어서 Molecular neurodegeneration의 &#x27;고해상도 뇌척수액 단백질체학 분석은 베타 아밀로이드 음성 피질기저 증후군에서 혈관 및 면역계 변화를 밝혀낸다.&#x27;, Nature communications의 &#x27;내인성 세포 경쟁은 병원성 신규 돌연변이 세포를 사멸시키지만 pH 스트레스 하에서는 감소한다.&#x27;도 함께 살펴보시기 바랍니다.</p></section>
+
+    <section class="section">
+        <h2 class="section-title">🔥 High Impact Papers (IF > 30)</h2>
+        
+            <div class="paper high-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">1. Rapidly progressive dementia and intractable insomnia in a 31-year-old woman.</h3>
+                        <div class="korean-title">→ 31세 여성에게서 나타난 급속 진행성 치매 및 난치성 불면증.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 88.5</span>
+                        <span class="badge journal-badge">Lancet (London, England)</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Amanda V Radtke, Zahari N Tchopev, Matthew S Brock et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43211664/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/S0140-6736(26)01648-X" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>초록이 제공되지 않았습니다.</p>
+                </div>
+            </div>
+            
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">📊 주목할 만한 논문들</h2>
+        
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">1. High-plex CSF proteomics highlights vascular and immune alterations in β-amyloid-negative corticobasal syndrome.</h3>
+                        <div class="korean-title">→ 고해상도 뇌척수액 단백질체학 분석은 베타 아밀로이드 음성 피질기저 증후군에서 혈관 및 면역계 변화를 밝혀낸다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 17.5</span>
+                        <span class="badge journal-badge">Molecular neurodegeneration</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Alexander Jäck, Carla Palleis, Sabrina Katzdobler et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43194140/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13875832/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>피질기저증후군의 임상 표현형은 상당수의 환자에서 4반복 타우를 포함한 다양한 단백질의 뇌 내 응집에 의해 발생할 수 있습니다. 다중 검정 보정을 거친 후, 다른 환자군과의 세 가지 연령 및 성별 조정 비교 모두에서 37개의 핵심 단백질이 유의미한 결과를 보였으며, 이 중 일부 단백질은 염증 매개체(CXCL8, IL-18, CX3CL1) 및 혈관/대사 단백질(VEGFA, PGK1)을 포함하여 여러 분석 방법을 통해 공통적으로 확인되었습니다. 표본 크기, 플레이트 민감도 및 독립적인 검증 부족과 관련된 한계에도 불구하고, 이러한 결과는 추가 연구가 필요한 후보 단백질과 생물학적 과정을 제시하며, 향후 피질기저증후군 및 파킨슨병 질환 전반에 걸친 분자적 분류에 중요한 정보를 제공할 수 있습니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">2. Endogenous cell competition kills pathogenic de novo mutant cells but declines under pH stress.</h3>
+                        <div class="korean-title">→ 내인성 세포 경쟁은 병원성 신규 돌연변이 세포를 사멸시키지만 pH 스트레스 하에서는 감소한다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 15.7</span>
+                        <span class="badge journal-badge">Nature communications</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Yuki Akieda, Hikari Ukawa, Natsuki Watanabe et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43199454/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13877887/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>세포 간 경쟁은 부적합한 세포를 제거함으로써 배아 발달을 보호하지만, 부적합의 근본적인 원인은 여전히 불분명합니다. 그러나 환경적 pH 스트레스는 비정상적인 Ca2+ 유입을 유발하고 이러한 감시 기능을 방해하여 돌연변이 세포가 생존하게 하고, 결과적으로 조직 형성 이상 및 형태학적 결함을 초래합니다. 이러한 발달 안정성, 환경 스트레스, 그리고 모자이크 유전 질환 사이의 연관성은 내재적 돌연변이와 외적 스트레스 요인이 어떻게 함께 작용하여 평생에 걸쳐 질병 감수성을 형성하는지를 보여줍니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">3. Targeting TREM2 in Alzheimer's disease: from pathogenic mechanisms to natural product-derived therapeutic interventions.</h3>
+                        <div class="korean-title">→ 알츠하이머병에서 TREM2를 표적으로 삼는 전략: 병원성 기전에서 천연물 유래 치료법까지.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 15.2</span>
+                        <span class="badge journal-badge">Translational neurodegeneration</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Yuan-Yuan Chen, Lei Liu, Tao Wei et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43216927/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13887480/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>알츠하이머병(AD)은 고령화 사회에서 심각한 공중 보건 문제로 대두되는 파괴적인 신경퇴행성 질환으로, 전 세계 의료 시스템에 상당한 경제적 부담을 초래합니다. TREM2 유전자의 변이는 AD 발병 위험을 크게 증가시키는 반면, 미세아교세포의 TREM2 기능을 회복시키면 질병 진행이 현저히 완화되어 TREM2는 AD 치료의 매력적인 표적이 됩니다. 이러한 천연물들은 TREM2 표적 치료제 개발을 위한 새로운 길을 제시할 수 있습니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">4. Mitoxantrone hydrochloride modulates the LRRK2-APP axis and alleviates neurodegeneration in Parkinson's disease.</h3>
+                        <div class="korean-title">→ 미톡산트론 염산염은 LRRK2-APP 축을 조절하여 파킨슨병의 신경퇴행을 완화합니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 15.2</span>
+                        <span class="badge journal-badge">Translational neurodegeneration</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Haitao Tu, Zhi-Wei Zhang, Chaitanya K Jaladanki et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43212623/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13884528/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>초록이 제공되지 않았습니다.</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">5. TREM2 agonism in Alzheimer's disease: beyond target engagement.</h3>
+                        <div class="korean-title">→ 알츠하이머병에서 TREM2 작용제 효과: 표적 결합을 넘어서.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 13.9</span>
+                        <span class="badge journal-badge">Trends in immunology</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Matteo Bizzotto, Raffaella Morini, Michela Matteoli (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43216860/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.it.2026.12.002" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>VG3927은 경구 투여 가능한 소분자 작용제로, 막횡단 기전을 통해 골수세포에서 발현되는 트리거링 수용체 2(TREM2)를 활성화합니다. 이러한 연구 결과는 알츠하이머병에서 TREM2 작용제에 대한 추가 연구의 필요성을 뒷받침합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">6. Metformin preserves regional brain glucose uptake, structure, and functional connectivity in adults with insulin resistance.</h3>
+                        <div class="korean-title">→ 메트포르민은 인슐린 저항성이 있는 성인의 뇌 특정 부위의 포도당 흡수, 구조 및 기능적 연결성을 유지시켜 줍니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 13.6</span>
+                        <span class="badge journal-badge">The Journal of clinical investigation</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Mark W Pataky, Gregory N Ruegsegger, Hang Joon Jo et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/42944764/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13869441/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>배경 치매는 사회경제적 부담이 큰 급속히 확산되는 공중 보건 문제입니다. 개념 증명 실험으로, 조건부 뇌 특이적 인슐린 수용체 결핍 마우스를 개발하고 뇌 미토콘드리아 기능과 인지 기능을 평가했습니다. 결과 노년층에서 인슐린 저항성 지표는 대뇌 백질과 해마를 포함하여 신경 연결성, 기억 및 학습에 중요한 영역의 전체 및 국소 뇌 용적 감소와 관련이 있었습니다. (Emslander 석좌교수직) (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">7. How naturally occurring mutations defend against Alzheimer's disease? Novel insights learned from protective APOE variants.</h3>
+                        <div class="korean-title">→ 자연적으로 발생하는 돌연변이는 어떻게 알츠하이머병으로부터 보호하는가? 보호적인 APOE 변이로부터 얻은 새로운 통찰.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 12.4</span>
+                        <span class="badge journal-badge">Ageing research reviews</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Tianyi Zhao, Jiazhi Su, Yan Yang et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43217955/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.arr.2026.103484" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>아폴리포단백질 E(APOE)는 인지 기능 저하, 치매, 그리고 궁극적으로 사망에 이르는 진행성 신경퇴행성 질환인 산발성 알츠하이머병(AD)의 가장 중요한 유전적 조절인자입니다. 세 가지 일반적인 APOE 대립유전자 중 ε4 대립유전자는 AD 발병 위험을 유의미하게 증가시키는 반면, ε2 대립유전자는 가장 흔한 ε3 대립유전자에 비해 보호 효과를 나타냅니다. 마지막으로, 본 논문에서는 지금까지 생쥐 모델에서 보고된 pAPOE 기반 AD 치료 전략을 중점적으로 살펴보고, pAPOE 변이의 기초 과학 연구를 임상적 이점으로 성공적으로 전환하는 데 있어 핵심적인 과제들을 논의합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">8. ADP-ribosylation as a rheostat of brain aging and age-related neurodegeneration.</h3>
+                        <div class="korean-title">→ ADP-리보실화는 뇌 노화 및 연령 관련 신경퇴행성 질환의 조절인자로서 작용한다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 12.4</span>
+                        <span class="badge journal-badge">Ageing research reviews</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Hao Wu, Qiao Li, Zhuxi Wang et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43216719/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.arr.2026.103483" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>오랫동안 핵 DNA 복구 메커니즘으로 여겨져 온 ADP-리보실화는 뇌에서 대사 상태, 유전독성 스트레스, 신경 활동을 적응 반응과 연결하는 역동적인 신호 전달 네트워크로 작용합니다. 본 리뷰에서는 노화 관련 신경 질환에서 ADP-리보실화 네트워크를 정밀하게 조절하기 위한 프레임워크를 제시합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">9. Histone post-translational modifications as convergent regulators of cognitive dysfunction across brain disorders.</h3>
+                        <div class="korean-title">→ 뇌 질환 전반에 걸친 인지 기능 장애의 수렴적 조절자로서의 히스톤 번역 후 변형.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 10.5</span>
+                        <span class="badge journal-badge">Pharmacological research</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Xinnan Liu, Ronghui Gu, Yunchu Cui et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43205519/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://www.sciencedirect.com/science/article/pii/S1043661826017597/pdf" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>인지 기능 장애는 알츠하이머병, 파킨슨병, 간질, 정신분열증, 주요 우울 장애, 외상성 뇌손상 등 여러 뇌 질환에서 공통적으로 나타나는 특징입니다. 단일 세포 및 공간 후성유전체학, 장기적인 질병 모델, 그리고 표적 후성유전체 편집 기술을 통합하면 궁극적으로 인지 기능 장애에 대한 보다 정확한 치료법을 개발할 수 있을 것입니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">📚 그 밖의 논문 (IF 10 이상)</h2>
+        <p>이번 주에는 해당하는 논문이 없습니다.</p>
+    </section>
+
+    <div class="footer">
+        <p>
+            <strong>RECODE WEEKLY</strong><br>
+            분당서울대학교병원 치매극복연구센터 주간 논문 리뷰<br>
+            Research Center for Overcoming Dementia, Seoul National University Bundang Hospital<br>
+            <br>
+            📧 문의: recode@snubh.org | 🌐 https://recode.snubh.org<br>
+            <br>
+            <em>이 뉴스레터는 매주 금요일 발행됩니다.</em>
+        </p>
+    </div>
+    <script type="application/json" id="recode-meta">{"date": "2026.12.21", "total": 10, "editor_note": "이번 호에는 지난 한 주 치매·인지·신경퇴행 분야에서 IF 10 이상 학술지에 실린 논문 10편을 모았습니다. 가장 먼저 소개할 논문은 Lancet (London, England)(IF 88.5)에 실린 '31세 여성에게서 나타난 급속 진행성 치매 및 난치성 불면증.'입니다. 이어서 Molecular neurodegeneration의 '고해상도 뇌척수액 단백질체학 분석은 베타 아밀로이드 음성 피질기저 증후군에서 혈관 및 면역계 변화를 밝혀낸다.', Nature communications의 '내인성 세포 경쟁은 병원성 신규 돌연변이 세포를 사멸시키지만 pH 스트레스 하에서는 감소한다.'도 함께 살펴보시기 바랍니다.", "editor_source": "template", "highlights": [{"title": "Rapidly progressive dementia and intractable insomnia in a 31-year-old woman.", "title_ko": "31세 여성에게서 나타난 급속 진행성 치매 및 난치성 불면증.", "journal": "Lancet (London, England)", "if": 88.5, "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43211664/", "fulltext": "https://doi.org/10.1016/S0140-6736(26)01648-X", "is_oa": false}, {"title": "High-plex CSF proteomics highlights vascular and immune alterations in β-amyloid-negative corticobasal syndrome.", "title_ko": "고해상도 뇌척수액 단백질체학 분석은 베타 아밀로이드 음성 피질기저 증후군에서 혈관 및 면역계 변화를 밝혀낸다.", "journal": "Molecular neurodegeneration", "if": 17.5, "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43194140/", "fulltext": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13875832/", "is_oa": true}, {"title": "Endogenous cell competition kills pathogenic de novo mutant cells but declines under pH stress.", "title_ko": "내인성 세포 경쟁은 병원성 신규 돌연변이 세포를 사멸시키지만 pH 스트레스 하에서는 감소한다.", "journal": "Nature communications", "if": 15.7, "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43199454/", "fulltext": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13877887/", "is_oa": true}], "site_news": [{"board": "ACTIVITIES", "label": "활동", "title": "2026 Fall Cogvention", "detail": "", "date": "2026-12-18", "url": "https://recode.re.kr/ACTIVITIES/view/6395852"}, {"board": "EVENTS", "label": "행사", "title": "2026 End-Of-Year Party", "detail": "", "date": "2026-12-18", "url": "https://recode.re.kr/EVENTS/view/6395871"}], "editorial": {}, "editorial_meta": {"v": 3, "status": "failed", "issue": "2026-12-21", "generated": "2026-12-21T04:45:53Z", "model": null, "checker": null, "counts": {"research": 0, "review": 0, "perspective": 0, "commentary": 0, "no_abstract": 0, "held": 0}, "held": 0, "reason": "생성 모델 모두 실패"}}</script>
+</body>
+</html>
