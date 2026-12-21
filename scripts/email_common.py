@@ -31,9 +31,10 @@ def issue_url(report_path: str) -> str:
     m = re.search(r"recode_weekly_(\d{8})_", os.path.basename(report_path))
     return f"{HOMEPAGE}/TRENDS#issue-{m.group(1)}" if m else f"{HOMEPAGE}/TRENDS"
 
-INTRO = ("RECODE WEEKLY는 분당서울대학교병원 치매극복연구센터(RECODE)가 매주 금요일 보내드리는 논문 브리핑입니다. "
-         "지난 한 주 PubMed에 실린 치매·인지·신경퇴행 연구 가운데 영향력지수(IF) 10 이상 학술지의 논문을 골라, "
-         "주요 논문은 한글 번역·요약과 함께, 나머지는 목록으로 소개합니다.")
+INTRO = ("RECODE WEEKLY는 분당서울대학교병원 치매극복연구센터(RECODE)가 매주 금요일 보내드리는 소식지입니다. "
+         "지난 한 주 PubMed에 실린 치매·인지·신경퇴행 연구 가운데 영향력지수(IF) 10 이상 학술지의 논문을 골라 "
+         "주요 논문은 한글 번역·요약과 함께 브리핑하고, "
+         "RECODE 연구팀의 수상·활동·행사와 홈페이지 소식도 함께 전해 드립니다.")
 
 
 def mask(email: str) -> str:
@@ -149,7 +150,7 @@ class EmailSender:
   <div style="background:#1e3c72;color:#fff;padding:26px 24px;border-radius:10px;">
     <div style="font-size:12px;letter-spacing:2px;opacity:.8;">RESEARCH CENTER FOR OVERCOMING DEMENTIA</div>
     <div style="font-size:26px;font-weight:800;margin-top:4px;">RECODE WEEKLY</div>
-    <div style="font-size:14px;opacity:.9;">{escape(date)} · 주간 논문 브리핑</div>
+    <div style="font-size:14px;opacity:.9;">{escape(date)} · 주간 논문 브리핑 · 연구팀 소식</div>
   </div>
   <div style="background:#fff;padding:24px;border-radius:10px;margin-top:12px;">
     <p style="margin:0 0 14px;">선생님, 안녕하세요.</p>
