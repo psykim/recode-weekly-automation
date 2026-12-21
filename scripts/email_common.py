@@ -127,46 +127,58 @@ class EmailSender:
         msg['List-Unsubscribe'] = f"<mailto:{self.sender_email}?subject={quote('RECODE WEEKLY unsubscribe')}>"
         msg['Subject'] = f"RECODE WEEKLY {date} — 이번 주 치매·인지 연구 {meta.get('total', '')}{'편' if meta.get('total') else ''}".rstrip(" —")
 
-        a = 'style="color:#2a5298;text-decoration:none;"'
+        # 2026-12-21 잡지형(홈페이지 AWARDS·PAPERS·TRENDS 와 같은 결): 종이색 바탕, 세리프 제호, 자간 넓은 머리표, 먹색 글자, 가는 괘선.
+        # 메일 프로그램은 웹 글꼴·flex 를 못 믿으므로 표 + 인라인 스타일, 글꼴은 기기에 있는 세리프/고딕만 쓴다.
+        INK, MUTE, RULE, ACC, PAPER = "#171714", "#6b6a64", "#d7d6cf", "#054d68", "#f6f5f0"
+        SERIF = "'Times New Roman',Times,Georgia,'Nanum Myeongjo','AppleMyungjo',serif"
+        SANS = "-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',Arial,sans-serif"
+        a = f'style="color:{ACC};text-decoration:none;"'
+        kick = lambda t: (f'<div style="font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;'
+                          f'color:{ACC};text-transform:uppercase;margin:0 0 10px;">{t}</div>')
         note_html = "".join(f'<p style="margin:0 0 12px;">{escape(p)}</p>' for p in note.split("\n") if p.strip())
         hl_html = "".join(
-            f'<li style="margin:0 0 10px;"><strong>{escape(h.get("title_ko") or h["title"])}</strong><br>'
-            f'<span style="color:#666;font-size:13px;">{escape(h["journal"])} · IF {h["if"]:g}'
+            f'<tr><td valign="top" style="width:44px;padding:14px 0;border-top:1px solid {RULE};font-family:{SERIF};font-size:30px;line-height:1;font-weight:700;color:{RULE};">{n:02d}</td>'
+            f'<td valign="top" style="padding:14px 0;border-top:1px solid {RULE};">'
+            f'<div style="font-family:{SERIF};font-size:18px;line-height:1.4;font-weight:700;color:{INK};">{escape(h.get("title_ko") or h["title"])}</div>'
+            f'<div style="margin-top:6px;font-size:12px;color:{MUTE};"><em style="font-family:{SERIF};font-size:13px;">{escape(h["journal"])}</em> · IF {h["if"]:g}'
             + (f' · <a href="{escape(h["pubmed"])}" {a}>PubMed</a>' if h.get("pubmed") else "")
             + (f' · <a href="{escape(h["fulltext"])}" {a}>{"무료 원문" if h.get("is_oa") else "출판사 원문"}</a>' if h.get("fulltext") else "")
-            + '</span></li>' for h in highlights[:3])
-        chip = {"AWARDS": "#c0392b", "ACTIVITIES": "#2f6f84", "EVENTS": "#8a6d1f", "HOME": "#1e3c72"}
+            + '</div></td></tr>' for n, h in enumerate(highlights[:3], 1))
+        chip = {"AWARDS": "#c8321e", "ACTIVITIES": "#00635F", "EVENTS": "#78396E", "HOME": INK}
         news_html = "".join(
-            f'<li style="margin:0 0 9px;list-style:none;">'
-            f'<span style="display:inline-block;min-width:34px;padding:1px 6px;margin-right:8px;border-radius:3px;font-size:11px;font-weight:700;'
-            f'color:#fff;background:{chip.get(n["board"], "#555")};text-align:center;">{escape(n["label"])}</span>'
-            f'<a href="{escape(n["url"])}" style="color:#222;text-decoration:none;font-weight:600;">{escape(n["title"])}</a>'
-            f'<span style="color:#888;font-size:13px;">' + (f' · {escape(n["detail"])}' if n.get("detail") else "")
-            + f' · {int(n["date"][5:7])}.{int(n["date"][8:10])}</span></li>' for n in news[:12])
+            f'<tr><td valign="top" style="width:74px;padding:11px 0;border-top:1px solid {RULE};font-family:Arial,{SANS};font-size:11px;font-weight:700;letter-spacing:.08em;'
+            f'color:{chip.get(n["board"], MUTE)};">{escape(n["label"])}</td>'
+            f'<td valign="top" style="padding:10px 0;border-top:1px solid {RULE};">'
+            f'<a href="{escape(n["url"])}" style="color:{INK};text-decoration:none;font-weight:600;">{escape(n["title"])}</a>'
+            f'<span style="color:{MUTE};font-size:12px;">' + (f' · {escape(n["detail"])}' if n.get("detail") else "")
+            + f' · {int(n["date"][5:7])}.{int(n["date"][8:10])}</span></td></tr>' for n in news[:12])
         boards = " · ".join(f'<a href="{HOMEPAGE}/{b}" {a}>{l}</a>' for b, l in (("AWARDS", "수상"), ("ACTIVITIES", "활동"), ("EVENTS", "행사")))
+        tbl = 'role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"'
+        sec = f'margin:34px 0 0;padding-top:18px;border-top:2px solid {INK};'
 
-        html_body = f"""<html><body style="margin:0;background:#f4f5f7;">
-<div style="max-width:620px;margin:0 auto;padding:24px 16px;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif;color:#222;line-height:1.7;font-size:15px;">
-  <div style="background:#1e3c72;color:#fff;padding:26px 24px;border-radius:10px;">
-    <div style="font-size:12px;letter-spacing:2px;opacity:.8;">RESEARCH CENTER FOR OVERCOMING DEMENTIA</div>
-    <div style="font-size:26px;font-weight:800;margin-top:4px;">RECODE WEEKLY</div>
-    <div style="font-size:14px;opacity:.9;">{escape(date)} · 주간 논문 브리핑 · 연구팀 소식</div>
+        html_body = f"""<html><body style="margin:0;padding:0;background:{PAPER};">
+<div style="max-width:640px;margin:0 auto;padding:28px 18px 32px;font-family:{SANS};color:{INK};line-height:1.7;font-size:15px;">
+  <table {tbl}><tr>
+    <td style="font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.2em;color:{MUTE};">RESEARCH CENTER FOR OVERCOMING DEMENTIA</td>
+    <td align="right" style="font-family:Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.2em;color:{MUTE};white-space:nowrap;">{escape(date)}</td>
+  </tr></table>
+  <div style="border-top:3px solid {INK};margin-top:8px;padding:16px 0 12px;border-bottom:1px solid {INK};">
+    <div style="font-family:{SERIF};font-size:46px;line-height:1;font-weight:900;letter-spacing:-.02em;color:{INK};">RECODE <span style="color:{ACC};">WEEKLY</span></div>
+    <div style="margin-top:10px;font-family:Arial,{SANS};font-size:11px;font-weight:700;letter-spacing:.14em;color:{MUTE};">주간 논문 브리핑 · 연구팀 소식{f' · 이번 호 {meta.get("total")}편' if meta.get("total") else ''}</div>
   </div>
-  <div style="background:#fff;padding:24px;border-radius:10px;margin-top:12px;">
-    <p style="margin:0 0 14px;">선생님, 안녕하세요.</p>
-    <p style="margin:0 0 14px;color:#555;font-size:14px;">{escape(INTRO)}</p>
-    {f'<h3 style="margin:22px 0 10px;font-size:16px;color:#1e3c72;">✍️ 이번 호 에디터 노트</h3>{note_html}' if note_html else ''}
-    {f'<h3 style="margin:22px 0 10px;font-size:16px;color:#1e3c72;">📌 이번 주 하이라이트</h3><ol style="padding-left:20px;margin:0;">{hl_html}</ol>' if hl_html else ''}
-    {f'<h3 style="margin:24px 0 10px;font-size:16px;color:#1e3c72;">🎉 연구팀 소식</h3><ul style="padding:0;margin:0;">{news_html}</ul><p style="margin:6px 0 0;font-size:13px;color:#888;">홈페이지에서 더 보기: {boards}</p>' if news_html else ''}
-    <div style="text-align:center;margin:26px 0 8px;">
-      <a href="{online}" style="display:inline-block;padding:12px 28px;background:#2a5298;color:#fff;text-decoration:none;border-radius:6px;font-weight:600;">이번 호 전체 보기</a>
-    </div>
-    <p style="margin:6px 0 0;text-align:center;color:#888;font-size:13px;">한글 번역·요약은 첨부한 HTML 파일이나 <a href="{full}" style="color:#888;">온라인 보고서</a>에서 보실 수 있습니다.</p>
+  <p style="margin:22px 0 10px;">선생님, 안녕하세요.</p>
+  <p style="margin:0;color:{MUTE};font-size:13.5px;line-height:1.75;">{escape(INTRO)}</p>
+  {f'<div style="{sec}">{kick("Editor&#39;s note · 이번 호 에디터 노트")}<div style="font-family:{SERIF};font-size:17px;line-height:1.8;color:{INK};">{note_html}</div></div>' if note_html else ''}
+  {f'<div style="{sec}">{kick("Highlights · 이번 주 하이라이트")}<table {tbl}>{hl_html}</table><div style="border-top:1px solid {RULE};font-size:0;line-height:0;">&nbsp;</div></div>' if hl_html else ''}
+  {f'<div style="{sec}">{kick("From the lab · 연구팀 소식")}<table {tbl}>{news_html}</table><div style="border-top:1px solid {RULE};padding-top:10px;font-size:12px;color:{MUTE};">홈페이지에서 더 보기: {boards}</div></div>' if news_html else ''}
+  <div style="{sec}text-align:center;">
+    <a href="{online}" style="display:inline-block;padding:13px 30px;background:{INK};color:#ffffff;text-decoration:none;font-family:Arial,{SANS};font-size:13px;font-weight:700;letter-spacing:.08em;">이번 호 전체 보기 &rarr;</a>
+    <p style="margin:12px 0 0;color:{MUTE};font-size:12.5px;">한글 번역·요약은 첨부한 HTML 파일이나 <a href="{full}" style="color:{MUTE};text-decoration:underline;">온라인 보고서</a>에서 보실 수 있습니다.</p>
   </div>
-  <p style="text-align:center;color:#888;font-size:12px;margin:16px 0 0;">
-    분당서울대학교병원 치매극복연구센터 · <a href="{HOMEPAGE}" style="color:#888;">recode.re.kr</a><br>
-    더 받지 않으시려면 <a href="{unsub_mail}" style="color:#888;text-decoration:underline;">수신 거부</a>를 눌러 주세요(이 메일에 회신하셔도 됩니다).
-  </p>
+  <div style="margin-top:34px;padding-top:14px;border-top:1px solid {INK};text-align:center;color:{MUTE};font-size:12px;line-height:1.8;">
+    분당서울대학교병원 치매극복연구센터 · <a href="{HOMEPAGE}" style="color:{MUTE};">recode.re.kr</a><br>
+    더 받지 않으시려면 <a href="{unsub_mail}" style="color:{MUTE};text-decoration:underline;">수신 거부</a>를 눌러 주세요(이 메일에 회신하셔도 됩니다).
+  </div>
 </div></body></html>"""
 
         text_body = "\n".join([
