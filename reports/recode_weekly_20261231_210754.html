@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RECODE WEEKLY - 2026.12.31</title>
+    <style>
+        body {
+            font-family: -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+            line-height: 1.8;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            min-height: 220px;
+        }
+        .logo-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 650px;
+            height: 240px;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 3.5em;
+            font-weight: 900;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-family: 'Arial Black', sans-serif;
+        }
+        .header .subtitle {
+            font-size: 1.2em;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .stat {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .stat:hover {
+            transform: translateY(-5px);
+        }
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2a5298;
+        }
+        .section {
+            margin: 40px 0;
+        }
+        .section-title {
+            font-size: 1.8em;
+            color: #1e3c72;
+            border-bottom: 3px solid #2a5298;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .paper {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .paper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        .paper-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin: 0 0 10px 0;
+        }
+        .korean-title {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        .badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .if-badge {
+            background: #f0f8ff;
+            color: #2a5298;
+        }
+        .journal-badge {
+            background: #fff0f5;
+            color: #d1208a;
+        }
+        .meta-info {
+            font-size: 0.9em;
+            color: #666;
+            margin: 10px 0;
+        }
+        .korean-abstract {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .korean-abstract h4 {
+            margin: 0 0 10px 0;
+            color: #2a5298;
+        }
+        .high-if {
+            border-left: 4px solid #ff6b6b;
+        }
+        .mid-if {
+            border-left: 4px solid #4ecdc4;
+        }
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+        .footer a {
+            color: #2a5298;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <svg class="logo-bg" viewBox="0 0 800 240" xmlns="http://www.w3.org/2000/svg">
+            <!-- RECODE 로고 SVG -->
+            <g transform="translate(0, -30)">
+                <circle cx="80" cy="120" r="45" fill="white" opacity="0.3"/>
+                <rect x="45" y="90" width="70" height="60" rx="10" fill="white" opacity="0.3"/>
+                <circle cx="80" cy="100" r="15" fill="white" opacity="0.5"/>
+                <circle cx="65" cy="125" r="8" fill="white" opacity="0.5"/>
+                <circle cx="95" cy="125" r="8" fill="white" opacity="0.5"/>
+                <path d="M60 140 Q80 150 100 140" stroke="white" stroke-width="3" fill="none" opacity="0.5"/>
+            </g>
+            
+            <text x="400" y="170" font-family="Arial Black, sans-serif" font-size="85" font-weight="900" text-anchor="middle" fill="white" letter-spacing="-2">
+                <tspan opacity="0.35">RE</tspan><tspan opacity="1">CO</tspan><tspan opacity="0.35">DE</tspan>
+            </text>
+            
+            <g transform="translate(700, -30)">
+                <rect x="0" y="85" width="50" height="70" rx="8" fill="white" opacity="0.3"/>
+                <circle cx="25" cy="95" r="4" fill="white" opacity="0.5"/>
+                <rect x="10" y="105" width="30" height="3" rx="1.5" fill="white" opacity="0.5"/>
+                <rect x="10" y="115" width="30" height="3" rx="1.5" fill="white" opacity="0.5"/>
+                <rect x="10" y="125" width="20" height="3" rx="1.5" fill="white" opacity="0.5"/>
+                <rect x="10" y="135" width="25" height="3" rx="1.5" fill="white" opacity="0.5"/>
+                <rect x="10" y="145" width="15" height="3" rx="1.5" fill="white" opacity="0.5"/>
+            </g>
+            
+            <text x="400" y="250" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="white" letter-spacing="3" opacity="0.5" font-weight="600">
+                RESEARCH CENTER FOR OVERCOMING DEMENTIA
+            </text>
+        </svg>
+        <h1>RECODE WEEKLY</h1>
+        <div class="subtitle">분당서울대학교병원 치매극복연구센터 | 2026.12.31</div>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-number">28</div>
+            <div>이번 주 논문</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">0</div>
+            <div>High Impact</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">20</div>
+            <div>주목할 논문</div>
+        </div>
+    </div>
+
+    <section class="section"><h2 class="section-title">✍️ 이번 호 에디터 노트</h2><p style="line-height: 1.8; margin: 0 0 12px;">이번 호에는 지난 한 주 치매·인지·신경퇴행 분야에서 IF 10 이상 학술지에 실린 논문 28편을 모았습니다. 가장 먼저 소개할 논문은 Advanced materials (Deerfield Beach, Fla.)(IF 26.8)에 실린 &#x27;나노입자 수용체를 이용한 템플릿 기반 Aβ42 인식 및 아밀로이드 병리 조절.&#x27;입니다. 이어서 Trends in neurosciences의 &#x27;노화로 인한 사회적 혼란: 해마곁피질에서 나타나는 선택적 연령 의존적 신경 세포 취약성.&#x27;, Neuron의 &#x27;알츠하이머병에서의 뇌-신체 상호작용: 병인, 혈액 생체지표 및 치료법.&#x27;도 함께 살펴보시기 바랍니다.</p></section>
+
+    <section class="section">
+        <h2 class="section-title">🔥 High Impact Papers (IF > 30)</h2>
+        <p>이번 주에는 해당하는 논문이 없습니다.</p>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">📊 주목할 만한 논문들</h2>
+        
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">1. Template-Defined Aβ42 Recognition and Amyloid Pathology Modulation by Nanoparticle Receptors.</h3>
+                        <div class="korean-title">→ 나노입자 수용체를 이용한 템플릿 기반 Aβ42 인식 및 아밀로이드 병리 조절.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 26.8</span>
+                        <span class="badge journal-badge">Advanced materials (Deerfield Beach, Fla.)</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Yafei Wang, Yibo Zhao, Ying Luo et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43242094/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1002/adma.76243" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>단백질이 풍부한 생물학적 환경에서 아밀로이드-β(Aβ)를 선택적으로 인식하는 것은 알츠하이머병(AD)에 대한 나노 치료법 개발에 있어 여전히 중요한 과제입니다. 본 연구는 복잡한 생물학적 시스템에서 병리학적 단백질을 선택적으로 인식하고 기능적으로 조절할 수 있는 합성 수용체를 설계하기 위한 전략으로 분자 각인 기법을 제시합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">2. Aging off the grid: selective age-dependent neuronal vulnerability in the entorhinal cortex.</h3>
+                        <div class="korean-title">→ 노화로 인한 사회적 혼란: 해마곁피질에서 나타나는 선택적 연령 의존적 신경 세포 취약성.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 15.1</span>
+                        <span class="badge journal-badge">Trends in neurosciences</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Silvia Viana da Silva, Matthias G Haberl (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43243450/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://www.cell.com/trends/neurosciences/pdf/S0166-2236(26)00261-4.pdf" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>최근 연구에서 Cao와 동료들은 Bglap3 양성 내측 해마 피질 뉴런의 연령 관련 감소를 확인하고, 이 뉴런 집단을 억제하면 어린 쥐의 격자 세포 코딩이 방해받는다는 것을 보여주었습니다. 이러한 연구 결과는 분자적 정체성과 회로 기능 사이의 연관성을 제시하며, 노화 과정에서 길찾기 능력의 회복력을 뒷받침하는 메커니즘에 대한 새로운 질문을 제기합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">3. Brain-body interactions in Alzheimer's disease: Pathogenesis, blood biomarkers, and therapy.</h3>
+                        <div class="korean-title">→ 알츠하이머병에서의 뇌-신체 상호작용: 병인, 혈액 생체지표 및 치료법.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 15.0</span>
+                        <span class="badge journal-badge">Neuron</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Dong-Yu Fan, Shan Huang, Qiu Jiang et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43250687/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.neuron.2026.12.007" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>알츠하이머병(AD)은 노화하는 신체 내에서 진행되며, 신체의 말초 신경계는 뇌와 지속적으로 상호작용합니다. 마지막으로, 뇌를 표적으로 하는 치료를 보완할 수 있는 단계별 맞춤형 치료 전략을 논의하고, 파킨슨병, 근위축성 측삭 경화증, 전두엽 치매에서 나타나는 전신적 영향을 비교하며, 공통적인 기전과 질병 특이적인 기전을 모두 강조합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">4. Epigenetic Reprogramming of Microglia Drives Synaptic Pruning and Cognitive Impairment in Fetal Growth Restriction Offspring via the DUSP7/ERK Pathway.</h3>
+                        <div class="korean-title">→ 미세아교세포의 후성유전적 재프로그래밍은 DUSP7/ERK 경로를 통해 태아 성장 제한 자손의 시냅스 가지치기 및 인지 장애를 유발한다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 14.1</span>
+                        <span class="badge journal-badge">Advanced science (Weinheim, Baden-Wurttemberg, Germany)</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Wei Zhu, Wen Chen, Shujuan Chang et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43261969/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1002/advs.78327" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>태아 성장 제한(FGR)은 태아의 장기적인 인지 장애와 밀접하게 관련된 주요 주산기 합병증이지만, 그 병리학적 기전과 치료 표적은 아직 명확히 밝혀지지 않았습니다. 본 연구 결과는 FGR에서 비정상적인 미세아교세포 식세포 작용을 유발하는 미세아교세포의 H3K27ac-DUSP7 조절 모듈과, 이 과정에 관여하는 ERK 신호전달 경로를 규명하였으며, 이 모듈과 그 하위 경로인 ERK 신호전달 경로를 표적으로 삼는 것이 태아 기원의 신경 질환 치료에 유익할 수 있음을 시사합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">5. Zolpidem Restores GABAAR Function to Prevent Cognitive and Ictal Pathology in In Silico, In Vitro and In Vivo Models of Autoimmune Encephalitis.</h3>
+                        <div class="korean-title">→ 졸피뎀은 GABAAR 기능을 회복시켜 자가면역 뇌염의 컴퓨터 시뮬레이션, 시험관 내 실험 및 생체 내 모델에서 인지 및 발작 병리를 예방합니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 14.1</span>
+                        <span class="badge journal-badge">Advanced science (Weinheim, Baden-Wurttemberg, Germany)</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Manoj Upadhya, Zaid Alobaidi, Joseph Hall et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43242035/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13913788/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>GABAA 수용체(GABAAR) α1 소단위에 대한 항체에 의해 매개되는 자가면역 뇌염은 면역요법에도 불구하고 간질 지속 상태, 인지 기능 장애 및 높은 사망률을 유발합니다. 극저온 전자 현미경(cryo-EM) 구조에서 도출된 모델의 분자 동역학(MD) 시뮬레이션은 항체 의존적인 수용체 구조 변화를 보여주었으며, α1 선택적 조절제인 졸피뎀(ZPD)은 GABA 및 벤조디아제핀 결합 부위의 기하학적 구조 변화와 관련이 있었습니다. 이러한 결과는 항체 매개 GABAAR 기능 장애로 인한 증상이 약물학적으로 개선될 수 있음을 보여주고, 면역요법과 병행하여 자가면역 뇌염에 대한 잠재적인 보조 치료 전략으로서 아형 선택적 수용체 조절의 가능성을 뒷받침합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">6. Polycystic Ovary Syndrome and Alzheimer's Disease: Could Early-Life Gut Dysbiosis Be the Missing Causal Link?</h3>
+                        <div class="korean-title">→ 다낭성 난소 증후군과 알츠하이머병: 유아기 장내 미생물 불균형이 숨겨진 인과관계의 연결고리일 수 있을까?</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 12.4</span>
+                        <span class="badge journal-badge">Ageing research reviews</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Anuradha Acharya, Kaustubh Ajit Kolekar, Bushra Bashir et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43254237/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.arr.2026.103498" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>알츠하이머병(AD)은 여성에게서 발병률이 더 높으며 폐경기 전후의 호르몬 변화와 관련이 있는 것으로 알려져 있습니다. 이러한 가설은 알츠하이머병 예방을 위한 새로운 치료적 기회를 제시하며, 중년 이후가 아닌 가임기 동안 예방적 개입을 가능하게 할 것입니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">7. Neurovascular determinants of brain solute clearance across sleep, brain injury, neuroinflammation and neurodegenerative diseases: Mechanisms, measurement and therapeutic opportunities.</h3>
+                        <div class="korean-title">→ 수면, 뇌 손상, 신경 염증 및 신경 퇴행성 질환 전반에 걸친 뇌 용질 제거의 신경혈관 결정 요인: 메커니즘, 측정 및 치료 기회.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 12.4</span>
+                        <span class="badge journal-badge">Ageing research reviews</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Fengya Zhu, Yong Qiu, Ying Liu et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43243150/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.arr.2026.103497" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>수면 의존적 신경혈관 연관성은 패턴화된 신경 진동을 뇌혈관 운동 및 뇌척수액(CSF) 역학과 연결하며, 이는 뇌 단백질 항상성 및 노폐물 처리에 잠재적인 영향을 미칠 수 있습니다. 그러나 수면 상태에 따른 실질 추적자 제거 결과가 상반되는 것은 각성 상태나 시작 부위만으로는 용질 제거 방향을 예측할 수 없음을 시사하며, 상류의 CSF 유입과 하류의 실질 잔류 또는 병리 사이의 불일치는 혈관 주변 체액 역학의 증가가 뇌 용질 순 제거와 직접적으로 동일하지 않음을 나타냅니다. 이 프레임워크는 상충되는 전임상 및 임상 관찰 결과를 해석하고, 주어진 실험 조건에서 다음으로 중요한 측정값을 식별하며, 신경퇴행성 질환에 대한 표적 신경혈관 중재를 위한 합리적인 설계 기준을 제공하는 데 도움이 됩니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">8. Progesterone and the gut-bone-brain axis in female reproductive aging and Alzheimer's disease: A systems-level framework.</h3>
+                        <div class="korean-title">→ 여성 생식 노화 및 알츠하이머병에서 프로게스테론과 장-뼈-뇌 축: 시스템 수준의 프레임워크.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 12.4</span>
+                        <span class="badge journal-badge">Ageing research reviews</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Umaiza Atif, Seema Yousuf, Donald G Stein et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43240652/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.arr.2026.103496" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>임상적 알츠하이머병(AD) 치매는 남성보다 여성에게서 더 흔하게 나타나며, 생식 노화가 이러한 차이에 영향을 미칠 수 있습니다. 또한, 이 연구는 네트워크 구성 요소 중 어떤 것이 유용한 바이오마커 또는 향후 예방 연구의 목표가 될 수 있는지를 보여줄 수 있습니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">9. Targeting pathological protein states in neurodegeneration: A framework for state-selective therapeutic development.</h3>
+                        <div class="korean-title">→ 신경퇴행성 질환에서 병리학적 단백질 상태를 표적으로 삼는 치료법 개발: 상태 선택적 치료제 개발을 위한 프레임워크.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 12.4</span>
+                        <span class="badge journal-badge">Ageing research reviews</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Duc-Hiep Bach, Thu-Hong Pham, Woong Sub Byun (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43240651/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.arr.2026.103492" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>신경퇴행성 질환 치료제 개발에서는 생리적 상태와 병리적 상태가 공존함에도 불구하고 질병 관련 단백질을 치료 단위로 취급하는 경우가 흔합니다. 인체 조직 상태 정의, 인과 모델 및 장기적인 바이오마커를 통합하면 바이오마커 기반 환자 분류와 보다 정확하고 검증 가능한 질병 조절 전략을 개발할 수 있습니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">10. Unravelling the mechanisms of probiotics in alleviating Alzheimer's disease by modulating the gut-brain axis - A review.</h3>
+                        <div class="korean-title">→ 장-뇌 축 조절을 통한 프로바이오틱스의 알츠하이머병 완화 메커니즘 규명 - обзор.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 12.4</span>
+                        <span class="badge journal-badge">Ageing research reviews</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Yunting Wang, Fengxia Lv, Xinyi Pang et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43240650/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://doi.org/10.1016/j.arr.2026.103494" target="_blank" style="color: #2a5298; text-decoration: none;">🔗 출판사 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>알츠하이머병(AD)은 파괴적인 신경퇴행성 질환이며, 전 세계적으로 유병률이 증가함에 따라 공중 보건에 상당한 문제를 야기하고 있습니다. 본 리뷰는 AD에 대한 GBA 표적 미생물 생태계 개입의 기전을 더 잘 이해하고, 새로운 예방 및 치료 전략 개발을 위한 이론적 토대와 실질적인 통찰력을 제공하는 것을 목표로 합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">11. Intra-CSF gene therapy encoding covalently linked HEXA enzyme reverses Sandhoff disease.</h3>
+                        <div class="korean-title">→ 공유 결합된 HEXA 효소를 암호화하는 뇌척수액 내 유전자 치료는 샌드호프병을 역전시킵니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 11.7</span>
+                        <span class="badge journal-badge">Brain : a journal of neurology</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Sara Marcó, Gemma Elias, Miquel Garcia et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43251692/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://academic.oup.com/brain/advance-article-pdf/doi/10.1093/brain/awag463/75489237/awag463.pdf" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>GM2 강글리오시도시스증, 즉 샌드호프병(SD)과 테이삭스병(TSD)은 GM2 강글리오사이드 분해에 관여하는 αβ 이종이량체 효소인 β-헥소사미나제 A(HEXA)의 결핍으로 발생하는 심각한 신경퇴행성 리소좀 축적 질환입니다. 본 연구에서 개발된 HEXA 변이체는 인간 HEXA 이종이량체 결정 구조와 유사한 3차원 구조를 가지며 HEXA 활성을 나타내는 것으로 예측되었습니다. 따라서 AAV-HexA-L-HexB 유전자 치료는 SD뿐만 아니라 TSD 및 동종 또는 이종 이량체 단백질의 적절한 조립이 필요한 기타 신경 질환에도 임상 적용 가능성이 높은 유망한 전략입니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">12. The cognitive-behavioural architecture of amyotrophic lateral sclerosis.</h3>
+                        <div class="korean-title">→ 근위축성 측삭 경화증의 인지-행동 구조.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 11.7</span>
+                        <span class="badge journal-badge">Brain : a journal of neurology</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Francesca Palumbo, Barbara Iazzolino, Cristina Moglia et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/43242344/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://academic.oup.com/brain/advance-article-pdf/doi/10.1093/brain/awag444/75458672/awag444.pdf" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>인지 및 행동 장애는 근위축성 측삭 경화증(ALS) 환자의 상당 부분에 영향을 미치며, 현재는 스트롱 합의 기준(Strong consensus criteria)이라는 범주형 분류 체계를 통해 설명됩니다. 스트롱 기준은 환자를 분류하는 반면, 차원 모델은 환자의 위치를 파악하여 범주형 기준이 가리는 자율적인 행동 축을 드러냅니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">13. Personalized whole-body modeling links gut microbiota to metabolic perturbations in Alzheimer's disease.</h3>
+                        <div class="korean-title">→ 개인 맞춤형 전신 모델링은 장내 미생물과 알츠하이머병의 대사 장애 사이의 연관성을 밝혀냈습니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 11.0</span>
+                        <span class="badge journal-badge">Gut microbes</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Tim Hensen, Lora Khatib, Lucas Patel et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/42804599/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13625723/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>인간 장내 미생물군은 알츠하이머병(AD)의 대사 장애와 연관이 있는 것으로 알려져 있습니다. 그러나 이러한 기존 연구 결과는 AD에서 검증되지 않았습니다. 본 연구 결과는 미생물군 정보를 활용한 AD 치료법 개발에 기여할 수 있을 것입니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">14. Enteric-colonized Cronobacter spp. can disrupt the central nervous system without translocation across the host barriers.</h3>
+                        <div class="korean-title">→ 장내에 서식하는 크로노박터 속 세균은 숙주 장벽을 통과하지 않고도 중추신경계를 교란할 수 있다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 11.0</span>
+                        <span class="badge journal-badge">Gut microbes</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Jillinda Yi Ling Toh, Sok Ching Tay, Zihui Lin et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/42464430/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13387119/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>크로노박터 사카자키(Cronobacter sakazakii)는 신생아에게 심각한 감염을 일으키는 것으로 알려진 기회주의적 식중독균입니다. GUSTO 코호트 연구에 참여한 어린이들의 대변 미생물군을 분석한 결과, 크로노박터의 풍부도가 정서적 반응성 및 정서 문제 점수와 유의미한 양의 상관관계를 보였으며, 이는 장내 크로노박터 군집화와 정서 기능 장애 사이의 연관성을 시사합니다. 종합적으로, 본 연구 결과는 장내 크로노박터 군집화가 장 유래 LPS 신호전달을 통해 인간의 정서 발달에 영향을 미칠 수 있다는 최초의 증거를 제시하며, 장-뇌 축 및 신경행동 건강에서 크로노박터의 역할이 과소평가되어 왔음을 강조합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">15. Glycodeoxycholic and deoxycholic bile acids impair recognition and spatial memory in adult mice, and reduce central CREB-BDNF signaling and cytokine expression with neuroanatomical specificity.</h3>
+                        <div class="korean-title">→ 글리코데옥시콜산과 데옥시콜산 담즙산은 성체 쥐의 인지 및 공간 기억을 손상시키고, 신경해부학적 특이성을 가지고 중추 CREB-BDNF 신호 전달 및 사이토카인 발현을 감소시킨다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 11.0</span>
+                        <span class="badge journal-badge">Gut microbes</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Ana Garcia, Dakshat Trivedi, Daniel C Anthony et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/42435326/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13360544/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>최근 연구 결과에 따르면 전통적으로 소화에 관여하는 것으로 알려진 담즙산이 뇌 기능과 기억에도 영향을 미치는 것으로 나타났습니다. 대변 샘플에 대한 탐색적 메타게놈 분석에서는 유의미한 미생물학적 차이는 발견되지 않았지만, 미미하고 통계적으로 유의미하지 않은 기능 유전자 변화가 초기 적응을 시사했습니다. 이러한 결과는 DCA와 GDCA가 인지 기능에 대해 수용체 및 영역 특이적인 서로 다른 영향을 미친다는 것을 보여주며, 담즙산이 장내 미생물군과 뇌 사이의 소통을 조절하는 인자임을 밝혀냅니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">16. Vitamin B6 produced by gut microbiome regulates host behavioral phenotypes through dopaminergic metabolism.</h3>
+                        <div class="korean-title">→ 장내 미생물이 생성하는 비타민 B6는 도파민 대사를 통해 숙주의 행동 표현형을 조절합니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 11.0</span>
+                        <span class="badge journal-badge">Gut microbes</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Doyeon Kim, Minshu Li, Thi Ha Nguyen et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/42400260/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13348962/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>장내 미생물군은 숙주의 신경병리학에 영향을 미치지만, 특정 미생물 유전자와 대사산물이 숙주 표현형과 연결되는 기전은 아직 명확히 밝혀지지 않았습니다. 본 연구 결과는 장내 미생물 대사와 숙주의 도파민성 표현형을 연결하는 세균성 pdxJ-PLP-도파민 축을 규명하고, 세균성 비타민 B6 생합성이 파킨슨병 위험의 잠재적 조절인자이자 상황에 따라 달라지는 치료 표적이 될 수 있음을 시사합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">17. Is Fusobacterium nucleatum the key mediator between oral infections and systemic diseases? Mechanistic insights and therapeutic implications.</h3>
+                        <div class="korean-title">→ 푸소박테리움 뉴클레아툼이 구강 감염과 전신 질환 사이의 핵심 매개체인가? 기전적 고찰 및 치료적 함의.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 11.0</span>
+                        <span class="badge journal-badge">Gut microbes</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Gautham Siddarth Ragunagam, Anand Anbarasu, Gothandam Kodiveri Muthukaliannan (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/42378068/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13327354/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>푸소박테리움 뉴클레아툼(Fusobacterium nucleatum)은 구강 내 미생물 불균형과 전신 질환을 연관시키는 병원성 미생물로 주목받고 있으며, 이러한 상호작용은 조직 항상성 손상, 만성 염증의 진행, 그리고 종양 발생 및 대사 조절을 유발합니다. 본 연구는 푸소박테리움 뉴클레아툼이 구강-전신 병리의 주요 미생물 매개체이며, 표적 항균 및 숙주 맞춤형 치료법 개발에 중요한 의미를 갖는다는 점을 강조합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">18. Microbiome and metabolites impact enteric and central nervous systems in ALS.</h3>
+                        <div class="korean-title">→ 미생물군집과 대사산물은 ALS 환자의 장 및 중추신경계에 영향을 미칩니다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 11.0</span>
+                        <span class="badge journal-badge">Gut microbes</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Erykah I Walton, Jun Sun (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/42374626/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13321874/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>근위축성 측삭 경화증(ALS)은 위장관 증상 및 장내 미생물총 변화와 관련이 있습니다. ALS에서 장내 미생물총, 미생물 대사산물, 신경 활성 대사산물, 그리고 장신경계/중추신경계를 통한 염증 사이의 역동적인 상호작용을 더 잘 이해하면 ALS 예방 및 치료에 대한 혁신적인 통찰력을 얻을 수 있을 것입니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">19. Microbiome functional gene pathways are indicative of cognitive performance in older adults at risk for Alzheimer's disease.</h3>
+                        <div class="korean-title">→ 장내 미생물군 기능 유전자 경로가 알츠하이머병 위험이 있는 노인의 인지 기능 예측에 도움이 될 수 있다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 11.0</span>
+                        <span class="badge journal-badge">Gut microbes</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Abigail L Zeamer, YuShuan Lai, Ethan Loew et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/42178714/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13203045/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>장내 미생물군 불균형은 알츠하이머병을 비롯한 신경퇴행성 질환과 점점 더 밀접한 관련이 있는 것으로 밝혀지고 있습니다. 메타게놈 시퀀싱 및 유전자 경로 분석을 통해 특정 미생물 유래 대사 경로가 인지 기능 저하와 연관되어 있음을 확인했습니다. 본 연구는 장내 미생물군 구성이 알츠하이머병 진행 과정 전반에 걸친 인지 장애와 연관될 수 있으며, 질병을 악화시킬 수 있는 미생물 대사 경로를 제시합니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+            <div class="paper mid-if">
+                <div class="paper-header">
+                    <div style="flex: 1;">
+                        <h3 class="paper-title">20. Circulatory dietary and gut-derived metabolites predict early cognitive decline.</h3>
+                        <div class="korean-title">→ 혈액 내 식이성 및 장 유래 대사산물은 초기 인지 기능 저하를 예측한다.</div>
+                    </div>
+                    <div class="badges">
+                        <span class="badge if-badge">IF 11.0</span>
+                        <span class="badge journal-badge">Gut microbes</span>
+                    </div>
+                </div>
+                <div class="meta-info">
+                    Emily Connell, Saber Sami, Mizanur Khondoker et al. (2026) | <a href="https://pubmed.ncbi.nlm.nih.gov/41896724/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13034628/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a>
+                </div>
+                <div class="korean-abstract">
+                    <h4>📝 한글 번역</h4>
+                    <p>질병 예방의 핵심 요소는 위험군 개인을 식별하는 것입니다. 이러한 연구 결과는 MDM이 초기 인지 기능 저하의 잠재적인 복합 바이오마커 역할을 할 수 있음을 시사하며, 대사 위험 계층화에 대한 임상적 관련성을 제공하고 향후 최소 침습적 선별 도구 개발을 뒷받침할 수 있습니다. (핵심 내용 요약)</p>
+                </div>
+            </div>
+            
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">📚 그 밖의 논문 (IF 10 이상)</h2>
+        <ol style="padding-left: 22px; margin: 0;"><li style="margin: 0 0 10px; line-height: 1.5;">The putative role of the microbiota in the development of neuropsychiatric disorders following early childhood malnutrition.<br><span style="color: #666; font-size: 13px;">Gut microbes · IF 11 · <a href="https://pubmed.ncbi.nlm.nih.gov/41845594/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13003873/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Bacterial constipation: Mucin-degrading intestinal commensal bacteria cause constipation.<br><span style="color: #666; font-size: 13px;">Gut microbes · IF 11 · <a href="https://pubmed.ncbi.nlm.nih.gov/41709439/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12928629/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Gut microbial ammonia as a mediator of PFOS neurotoxicity and its remediation by the flavonoid Icaritin.<br><span style="color: #666; font-size: 13px;">Gut microbes · IF 11 · <a href="https://pubmed.ncbi.nlm.nih.gov/41629743/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12885405/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">A novel Mediterranean diet-inspired supplement reduces hippocampal amyloid deposits and microglial activation through the modulation of the microbiota gut-brain axis in 5xFAD mice.<br><span style="color: #666; font-size: 13px;">Gut microbes · IF 11 · <a href="https://pubmed.ncbi.nlm.nih.gov/41527932/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12802989/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Akkermansia muciniphila-derived extracellular vesicles alleviate colitis-related cognitive impairment via tryptophan metabolic reprogramming of the gut‒brain axis.<br><span style="color: #666; font-size: 13px;">Gut microbes · IF 11 · <a href="https://pubmed.ncbi.nlm.nih.gov/41496520/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12785224/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Blautia coccoides-derived metabolite trimethylamine-N-oxide exacerbates Alzheimer&#x27;s disease progression via targeting HIF1α signaling.<br><span style="color: #666; font-size: 13px;">Gut microbes · IF 11 · <a href="https://pubmed.ncbi.nlm.nih.gov/41459734/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12758303/" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">Effects of semaglutide on cerebrospinal fluid immune-cell signatures and Alzheimer&#x27;s disease biomarkers: results from a 12-week exploratory phase 3b multi-omics immunophenotyping study.<br><span style="color: #666; font-size: 13px;">EBioMedicine · IF 10.8 · <a href="https://pubmed.ncbi.nlm.nih.gov/43240165/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://www.thelancet.com/pdfs/journals/ebiom/PIIS2352-3964(26)00505-0.pdf" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li><li style="margin: 0 0 10px; line-height: 1.5;">PPARγ-mediated microglial reprogramming in Alzheimer&#x27;s disease: An integrated approach to neuroinflammation, immunometabolism, and amyloid-β clearance.<br><span style="color: #666; font-size: 13px;">Pharmacological research · IF 10.5 · <a href="https://pubmed.ncbi.nlm.nih.gov/43251030/" target="_blank" style="color: #2a5298; text-decoration: none;">📄 PubMed</a> · <a href="https://www.sciencedirect.com/science/article/pii/S1043661826017846/pdf" target="_blank" style="color: #2a5298; text-decoration: none;">🔓 무료 원문</a></span></li></ol>
+    </section>
+
+    <div class="footer">
+        <p>
+            <strong>RECODE WEEKLY</strong><br>
+            분당서울대학교병원 치매극복연구센터 주간 논문 리뷰<br>
+            Research Center for Overcoming Dementia, Seoul National University Bundang Hospital<br>
+            <br>
+            📧 문의: recode@snubh.org | 🌐 https://recode.snubh.org<br>
+            <br>
+            <em>이 뉴스레터는 매주 금요일 발행됩니다.</em>
+        </p>
+    </div>
+    <script type="application/json" id="recode-meta">{"date": "2026.12.31", "total": 28, "editor_note": "이번 호에는 지난 한 주 치매·인지·신경퇴행 분야에서 IF 10 이상 학술지에 실린 논문 28편을 모았습니다. 가장 먼저 소개할 논문은 Advanced materials (Deerfield Beach, Fla.)(IF 26.8)에 실린 '나노입자 수용체를 이용한 템플릿 기반 Aβ42 인식 및 아밀로이드 병리 조절.'입니다. 이어서 Trends in neurosciences의 '노화로 인한 사회적 혼란: 해마곁피질에서 나타나는 선택적 연령 의존적 신경 세포 취약성.', Neuron의 '알츠하이머병에서의 뇌-신체 상호작용: 병인, 혈액 생체지표 및 치료법.'도 함께 살펴보시기 바랍니다.", "editor_source": "template", "highlights": [{"title": "Template-Defined Aβ42 Recognition and Amyloid Pathology Modulation by Nanoparticle Receptors.", "title_ko": "나노입자 수용체를 이용한 템플릿 기반 Aβ42 인식 및 아밀로이드 병리 조절.", "journal": "Advanced materials (Deerfield Beach, Fla.)", "if": 26.8, "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43242094/", "fulltext": "https://doi.org/10.1002/adma.76243", "is_oa": false}, {"title": "Aging off the grid: selective age-dependent neuronal vulnerability in the entorhinal cortex.", "title_ko": "노화로 인한 사회적 혼란: 해마곁피질에서 나타나는 선택적 연령 의존적 신경 세포 취약성.", "journal": "Trends in neurosciences", "if": 15.1, "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43243450/", "fulltext": "https://www.cell.com/trends/neurosciences/pdf/S0166-2236(26)00261-4.pdf", "is_oa": true}, {"title": "Brain-body interactions in Alzheimer's disease: Pathogenesis, blood biomarkers, and therapy.", "title_ko": "알츠하이머병에서의 뇌-신체 상호작용: 병인, 혈액 생체지표 및 치료법.", "journal": "Neuron", "if": 15.0, "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43250687/", "fulltext": "https://doi.org/10.1016/j.neuron.2026.12.007", "is_oa": false}], "site_news": [{"board": "AWARDS", "label": "수상", "title": "2026-12 · 김세희 — 포스터 발표상", "detail": "서울대학교 뇌인지과학과 브레인데이", "date": "2026-12-28", "url": "https://recode.re.kr/forum/view/1586574"}, {"board": "EVENTS", "label": "행사", "title": "2026 BCS Brain Day", "detail": "", "date": "2026-12-28", "url": "https://recode.re.kr/EVENTS/view/6411440"}], "editorial": {}, "editorial_meta": {"v": 3, "status": "failed", "issue": "2026-12-31", "generated": "2026-12-31T21:08:07Z", "model": null, "checker": null, "counts": {"research": 0, "review": 0, "perspective": 0, "commentary": 0, "no_abstract": 0, "held": 0}, "held": 0, "reason": "생성 모델 모두 실패"}}</script>
+</body>
+</html>
